@@ -6,143 +6,41 @@
 <title>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root {
-  --primary: #143628;
-  --secondary: #22543d;
-  --gold: #c59b5f;
-  --bg-page: #f7f5ef;
-  --card-bg: #ffffff;
-  --text-main: #1f2937;
-}
-* { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
-body {
-  background-color: var(--bg-page);
-  background-image: radial-gradient(#d8d2c5 0.75px, transparent 0.75px);
-  background-size: 20px 20px;
-  color: var(--text-main);
-  line-height: 1.8;
-  padding-bottom: 95px;
-}
-
-/* Header */
-header {
-  background: linear-gradient(135deg, #0f291e 0%, #1d4d38 100%);
-  color: #fff;
-  padding: 50px 20px 40px;
-  text-align: center;
-  border-bottom: 4px solid var(--gold);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
-}
-header h1 {
-  font-family: 'Amiri', serif;
-  font-size: 2.3rem;
-  margin-bottom: 8px;
-  color: #fdfbf7;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-}
-header p { opacity: .9; font-size: 1.05rem; color: #e2e8f0; }
-
-/* Search */
-.search-box { max-width: 620px; margin: 22px auto 0; display: flex; }
-.search-box input {
-  flex: 1; padding: 13px 22px; border: 2px solid rgba(197,155,95,0.4);
-  border-radius: 30px; font-size: 1rem; outline: none; background: #fff;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-.search-box input:focus { border-color: var(--gold); }
-
-/* Nav */
-nav { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.06); position: sticky; top: 0; z-index: 100; }
-nav ul { display: flex; justify-content: center; flex-wrap: wrap; list-style: none; padding: 12px; gap: 8px; }
-nav ul li a {
-  color: #374151; font-weight: 700; padding: 7px 16px;
-  border-radius: 25px; cursor: pointer; transition: .25s; font-size: .95rem;
-}
-nav ul li a:hover { background: #f3efe6; color: var(--primary); }
-nav ul li a.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(20,54,40,0.25); }
-
-/* Container & Titles */
-.container { max-width: 1150px; margin: auto; padding: 20px; }
-.section-title {
-  display: flex; align-items: center; gap: 12px; margin: 40px 0 22px;
-  font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--primary);
-}
-.section-title::before { content: ''; width: 6px; height: 30px; background: var(--gold); border-radius: 4px; }
-
-/* Cards */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px; }
-.card {
-  background: var(--card-bg); border-radius: 16px; padding: 24px;
-  box-shadow: 0 4px 15px rgba(0,0,0,.05); border: 1px solid #ece8de;
-  border-right: 5px solid var(--secondary); display: flex;
-  flex-direction: column; justify-content: space-between; transition: transform .25s, box-shadow .25s;
-}
-.card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,.09); }
-.badge {
-  background: #f4efe4; color: #8c6630; padding: 3px 14px;
-  border-radius: 20px; font-size: .82rem; margin-bottom: 12px;
-  font-weight: 700; width: fit-content; border: 1px solid #e6dcc8;
-}
-.card h3 { font-size: 1.18rem; margin-bottom: 10px; color: var(--primary); font-weight: 700; }
-.card p { color: #555; font-size: .93rem; margin-bottom: 18px; }
-.actions { display: flex; gap: 8px; border-top: 1px solid #f0ece1; padding-top: 14px; }
-.btn-play, .btn-text, .btn-download {
-  flex: 1; text-align: center; padding: 9px 8px; border-radius: 10px;
-  font-size: .85rem; font-weight: 700; cursor: pointer; border: none;
-  text-decoration: none; transition: .2s;
-}
-.btn-play { background: var(--primary); color: #fff; }
-.btn-play:hover { background: var(--secondary); }
-.btn-text { background: #f4f1ea; color: var(--primary); }
-.btn-text:hover { background: #e8e2d5; }
-.btn-download { background: var(--gold); color: #fff; }
-.btn-download:hover { background: #b0864b; }
-
-/* Fatwas */
-.fatwa-item {
-  background: #fff; border-radius: 14px; padding: 20px 24px; margin-bottom: 14px;
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 12px; border: 1px solid #ece8de; border-right: 4px solid var(--gold);
-  box-shadow: 0 2px 8px rgba(0,0,0,.03);
-}
-.fatwa-item strong { color: var(--primary); font-size: 1.05rem; }
-.fatwa-item button {
-  background: #f4efe4; border: 1px solid #e6dcc8; color: var(--primary);
-  padding: 7px 16px; border-radius: 20px; font-weight: 700; cursor: pointer;
-}
-
-/* Audio Player */
-.audio-bar {
-  position: fixed; bottom: 0; left: 0; right: 0; background: var(--primary);
-  color: #fff; padding: 14px 20px; display: none; align-items: center;
-  justify-content: space-between; gap: 15px; z-index: 999;
-  border-top: 3px solid var(--gold); box-shadow: 0 -4px 15px rgba(0,0,0,.2);
-}
-.audio-bar audio { flex: 1; max-width: 650px; height: 38px; }
-
-/* Modal */
-.modal {
-  display: none; position: fixed; inset: 0; background: rgba(15,41,30,.7);
-  z-index: 1000; align-items: center; justify-content: center; padding: 20px;
-}
-.modal-content {
-  background: #fff; max-width: 720px; width: 100%; border-radius: 18px;
-  padding: 30px; max-height: 85vh; overflow-y: auto; position: relative;
-  border-top: 5px solid var(--gold);
-}
-.close-btn { position: absolute; top: 15px; left: 20px; font-size: 1.8rem; cursor: pointer; color: #777; }
-.modal-content h3 { color: var(--primary); font-family: 'Amiri', serif; font-size: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 12px; }
-.modal-content p { line-height: 2.1; white-space: pre-line; margin-top: 16px; font-size: 1.05rem; color: #222; }
-
-footer {
-  text-align: center; padding: 30px 20px; color: #555; margin-top: 50px;
-  background: #efece4; border-top: 1px solid #e2ddd0; font-weight: 600;
-}
-@media(max-width:600px){
-  header h1 { font-size: 1.65rem; }
-  .audio-bar { flex-direction: column; }
-  .audio-bar audio { width: 100%; }
-}
+:root{--p:#143628;--s:#22543d;--g:#c59b5f;--bg:#f7f5ef}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background-color:var(--bg);background-image:radial-gradient(#d8d2c5 .8px,transparent .8px);background-size:20px 20px;color:#1f2937;line-height:1.8;padding-bottom:95px}
+header{background:linear-gradient(135deg,#0f291e,#1d4d38);color:#fff;padding:45px 20px 35px;text-align:center;border-bottom:4px solid var(--g)}
+header h1{font-family:'Amiri',serif;font-size:2.1rem;margin-bottom:8px;color:#fdfbf7}
+.search-box{max-width:600px;margin:20px auto 0;display:flex}
+.search-box input{flex:1;padding:12px 20px;border:2px solid rgba(197,155,95,.5);border-radius:30px;font-size:1rem;outline:none}
+nav{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
+nav ul{display:flex;justify-content:center;flex-wrap:wrap;list-style:none;padding:12px;gap:8px}
+nav ul li a{color:#374151;font-weight:700;padding:6px 15px;border-radius:25px;cursor:pointer;font-size:.95rem}
+nav ul li a.active{background:var(--p);color:#fff}
+.container{max-width:1150px;margin:auto;padding:20px}
+.section-title{display:flex;align-items:center;gap:12px;margin:35px 0 20px;font-family:'Amiri',serif;font-size:1.75rem;color:var(--p)}
+.section-title::before{content:'';width:6px;height:28px;background:var(--g);border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 15px rgba(0,0,0,.05);border:1px solid #ece8de;border-right:5px solid var(--s);display:flex;flex-direction:column;justify-content:space-between}
+.badge{background:#f4efe4;color:#8c6630;padding:3px 14px;border-radius:20px;font-size:.82rem;margin-bottom:10px;font-weight:700;width:fit-content;border:1px solid #e6dcc8}
+.card h3{font-size:1.15rem;margin-bottom:8px;color:var(--p);font-weight:700}
+.card p{color:#555;font-size:.92rem;margin-bottom:15px}
+.actions{display:flex;gap:8px;border-top:1px solid #f0ece1;padding-top:12px}
+.btn-play,.btn-text,.btn-download{flex:1;text-align:center;padding:9px 8px;border-radius:10px;font-size:.85rem;font-weight:700;cursor:pointer;border:none;text-decoration:none}
+.btn-play{background:var(--p);color:#fff}
+.btn-text{background:#f4f1ea;color:var(--p)}
+.btn-download{background:var(--g);color:#fff}
+.fatwa-item{background:#fff;border-radius:14px;padding:18px 22px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border:1px solid #ece8de;border-right:4px solid var(--g)}
+.fatwa-item button{background:#f4efe4;border:1px solid #e6dcc8;color:var(--p);padding:6px 15px;border-radius:20px;font-weight:700;cursor:pointer}
+.audio-bar{position:fixed;bottom:0;left:0;right:0;background:var(--p);color:#fff;padding:12px 20px;display:none;align-items:center;justify-content:space-between;gap:15px;z-index:999;border-top:3px solid var(--g)}
+.audio-bar audio{flex:1;max-width:650px;height:36px}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,41,30,.7);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal-content{background:#fff;max-width:700px;width:100%;border-radius:18px;padding:28px;max-height:85vh;overflow-y:auto;position:relative;border-top:5px solid var(--g)}
+.close-btn{position:absolute;top:15px;left:20px;font-size:1.7rem;cursor:pointer}
+.modal-content h3{color:var(--p);font-family:'Amiri',serif;font-size:1.45rem;border-bottom:1px solid #eee;padding-bottom:10px}
+.modal-content p{line-height:2;white-space:pre-line;margin-top:15px}
+footer{text-align:center;padding:25px;color:#555;margin-top:45px;background:#efece4;border-top:1px solid #e2ddd0;font-weight:600}
+@media(max-width:600px){header h1{font-size:1.6rem}.audio-bar{flex-direction:column}.audio-bar audio{width:100%}}
 </style>
 </head>
 <body>
@@ -153,12 +51,12 @@ footer {
 </header>
 <nav>
   <ul>
-    <li><a class="active" onclick="setCategory('all', this)">الكل</a></li>
-    <li><a onclick="setCategory('التوحيد', this)">التوحيد</a></li>
-    <li><a onclick="setCategory('الفقه', this)">الفقه</a></li>
-    <li><a onclick="setCategory('الحديث', this)">الحديث</a></li>
-    <li><a onclick="setCategory('التفسير', this)">التفسير</a></li>
-    <li><a onclick="setCategory('المنهج', this)">المنهج</a></li>
+    <li><a class="active" onclick="setCategory('all',this)">الكل</a></li>
+    <li><a onclick="setCategory('التوحيد',this)">التوحيد</a></li>
+    <li><a onclick="setCategory('الفقه',this)">الفقه</a></li>
+    <li><a onclick="setCategory('الحديث',this)">الحديث</a></li>
+    <li><a onclick="setCategory('التفسير',this)">التفسير</a></li>
+    <li><a onclick="setCategory('المنهج',this)">المنهج</a></li>
   </ul>
 </nav>
 <div class="container">
@@ -171,43 +69,24 @@ footer {
 </div>
 <footer><p>جميع الحقوق محفوظة © الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</p></footer>
 <div class="audio-bar" id="audioBar"><span id="audioTitle"></span><audio id="audioPlayer" controls></audio></div>
-<div class="modal" id="textModal" onclick="if(event.target===this) this.style.display='none'">
+<div class="modal" id="textModal" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content"><span class="close-btn" onclick="document.getElementById('textModal').style.display='none'">&times;</span><h3 id="modalTitle"></h3><p id="modalBody"></p></div>
 </div>
 <script src="data.js"></script>
 <script>
-const baseDownload = "https://" + "archive.org/download/" + archiveFolder + "/";
-const baseDetails = "https://" + "archive.org/details/";
-let currentCategory = 'all';
-
-function setCategory(cat, el) {
-  currentCategory = cat;
-  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-  el.classList.add('active');
-  renderAll();
-}
-function playAudio(title, fileName) {
-  document.getElementById('audioTitle').innerText = title;
-  const player = document.getElementById('audioPlayer');
-  player.src = baseDownload + fileName;
-  document.getElementById('audioBar').style.display = 'flex';
-  player.play();
-}
-function openModal(title, content) {
-  document.getElementById('modalTitle').innerText = title;
-  document.getElementById('modalBody').innerText = content;
-  document.getElementById('textModal').style.display = 'flex';
-}
-function renderAll() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  document.getElementById('lessonsContainer').innerHTML = siteData.lessons
-    .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.title.toLowerCase().includes(q) || i.transcript.toLowerCase().includes(q)))
-    .map(i => `<div class="card"><div><span class="badge">${i.category}</span><h3>${i.title}</h3><p>${i.description}</p></div><div class="actions"><button class="btn-play" onclick="playAudio('${i.title}', '${i.fileName}')">▶ استماع</button><a class="btn-download" href="${baseDownload + i.fileName}" target="_blank">⬇ تحميل</a><button class="btn-text" onclick="openModal('${i.title}', \`${i.transcript}\`)">📄 الفوائد</button></div></div>`).join('');
-  document.getElementById('fatwasContainer').innerHTML = siteData.fatwas
-    .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.question.toLowerCase().includes(q) || i.answer.toLowerCase().includes(q)))
-    .map(i => `<div class="fatwa-item"><strong>${i.question}</strong><div><button onclick="openModal('${i.question}', \`${i.answer}\`)">قراءة الجواب ←</button></div></div>`).join('');
-  document.getElementById('booksContainer').innerHTML = siteData.books
-    .filter(i => (currentCategory === 'all' || i.category === currentCategory) && i.title.toLowerCase().includes(q))
-map(i => <div class="card"><div><span class="badge">${i.category}</span><h3>📖 ${i.title}</h3><p>${i.info}</p></div><div class="actions"><a class="btn-download" href="${baseDetails + i.detailsId}" target="_blank">🔗 فتح في أرشيف</a></div></div>).join('');
+const baseDownload="https://"+"archive.org/download/"+archiveFolder+"/";
+const baseDetails="https://"+"archive.org/details/";
+let currentCategory='all';
+function setCategory(c,e){currentCategory=c;document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));e.classList.add('active');renderAll()}
+function playAudio(t,f){document.getElementById('audioTitle').innerText=t;const p=document.getElementById('audioPlayer');p.src=baseDownload+f;document.getElementById('audioBar').style.display='flex';p.play()}
+function openModal(t,c){document.getElementById('modalTitle').innerText=t;document.getElementById('modalBody').innerText=c;document.getElementById('textModal').style.display='flex'}
+function renderAll(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  document.getElementById('lessonsContainer').innerHTML=siteData.lessons.filter(i=>(currentCategory==='all'||i.category===currentCategory)&&(i.title.toLowerCase().includes(q)||i.transcript.toLowerCase().includes(q))).map(i=>`<div class="card"><div><span class="badge">${i.category}</span><h3>${i.title}</h3><p>${i.description}</p></div><div class="actions"><button class="btn-play" onclick="playAudio('${i.title}','${i.fileName}')">▶ استماع</button><a class="btn-download" href="${baseDownload+i.fileName}" target="_blank">⬇ تحميل</a><button class="btn-text" onclick="openModal('${i.title}',\`${i.transcript}\`)">📄 الفوائد</button></div></div>`).join('');
+  document.getElementById('fatwasContainer').innerHTML=siteData.fatwas.filter(i=>(currentCategory==='all'||i.category===currentCategory)&&(i.question.toLowerCase().includes(q)||i.answer.toLowerCase().includes(q))).map(i=>`<div class="fatwa-item"><strong>${i.question}</strong><div><button onclick="openModal('${i.question}',\`${i.answer}\`)">قراءة الجواب ←</button></div></div>`).join('');
+  document.getElementById('booksContainer').innerHTML=siteData.books.filter(i=>(currentCategory==='all'||i.category===currentCategory)&&i.title.toLowerCase().includes(q)).map(i=>`<div class="card"><div><span class="badge">${i.category}</span><h3>📖 ${i.title}</h3><p>${i.info}</p></div><div class="actions"><a class="btn-download" href="${baseDetails+i.detailsId}" target="_blank">🔗 فتح في أرشيف</a></div></div>`).join('');
 }
 renderAll();
+</script>
+</body>
+</html>
