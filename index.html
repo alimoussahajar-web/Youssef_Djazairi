@@ -6,87 +6,214 @@
 <title>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--p:#143628;--s:#22543d;--g:#c59b5f;--bg:#f7f5ef}
+:root{--p:#0d3b2e;--s:#165b47;--g:#c89d54;--bg:#f4f2ec;--card:#ffffff;--txt:#1f2937}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background-color:var(--bg);background-image:radial-gradient(#d8d2c5 .8px,transparent .8px);background-size:20px 20px;color:#1f2937;line-height:1.8;padding-bottom:95px}
-header{background:linear-gradient(135deg,#0f291e,#1d4d38);color:#fff;padding:45px 20px 35px;text-align:center;border-bottom:4px solid var(--g)}
-header h1{font-family:'Amiri',serif;font-size:2.1rem;margin-bottom:8px;color:#fdfbf7}
-.search-box{max-width:600px;margin:20px auto 0;display:flex}
-.search-box input{flex:1;padding:12px 20px;border:2px solid rgba(197,155,95,.5);border-radius:30px;font-size:1rem;outline:none}
-nav{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
-nav ul{display:flex;justify-content:center;flex-wrap:wrap;list-style:none;padding:12px;gap:8px}
-nav ul li a{color:#374151;font-weight:700;padding:6px 15px;border-radius:25px;cursor:pointer;font-size:.95rem}
-nav ul li a.active{background:var(--p);color:#fff}
-.container{max-width:1150px;margin:auto;padding:20px}
-.section-title{display:flex;align-items:center;gap:12px;margin:35px 0 20px;font-family:'Amiri',serif;font-size:1.75rem;color:var(--p)}
-.section-title::before{content:'';width:6px;height:28px;background:var(--g);border-radius:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 15px rgba(0,0,0,.05);border:1px solid #ece8de;border-right:5px solid var(--s);display:flex;flex-direction:column;justify-content:space-between}
-.badge{background:#f4efe4;color:#8c6630;padding:3px 14px;border-radius:20px;font-size:.82rem;margin-bottom:10px;font-weight:700;width:fit-content;border:1px solid #e6dcc8}
-.card h3{font-size:1.15rem;margin-bottom:8px;color:var(--p);font-weight:700}
-.card p{color:#555;font-size:.92rem;margin-bottom:15px}
-.actions{display:flex;gap:8px;border-top:1px solid #f0ece1;padding-top:12px}
-.btn-play,.btn-text,.btn-download{flex:1;text-align:center;padding:9px 8px;border-radius:10px;font-size:.85rem;font-weight:700;cursor:pointer;border:none;text-decoration:none}
-.btn-play{background:var(--p);color:#fff}
-.btn-text{background:#f4f1ea;color:var(--p)}
-.btn-download{background:var(--g);color:#fff}
-.fatwa-item{background:#fff;border-radius:14px;padding:18px 22px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border:1px solid #ece8de;border-right:4px solid var(--g)}
-.fatwa-item button{background:#f4efe4;border:1px solid #e6dcc8;color:var(--p);padding:6px 15px;border-radius:20px;font-weight:700;cursor:pointer}
-.audio-bar{position:fixed;bottom:0;left:0;right:0;background:var(--p);color:#fff;padding:12px 20px;display:none;align-items:center;justify-content:space-between;gap:15px;z-index:999;border-top:3px solid var(--g)}
-.audio-bar audio{flex:1;max-width:650px;height:36px}
-.modal{display:none;position:fixed;inset:0;background:rgba(15,41,30,.7);z-index:1000;align-items:center;justify-content:center;padding:20px}
-.modal-content{background:#fff;max-width:700px;width:100%;border-radius:18px;padding:28px;max-height:85vh;overflow-y:auto;position:relative;border-top:5px solid var(--g)}
-.close-btn{position:absolute;top:15px;left:20px;font-size:1.7rem;cursor:pointer}
-.modal-content h3{color:var(--p);font-family:'Amiri',serif;font-size:1.45rem;border-bottom:1px solid #eee;padding-bottom:10px}
-.modal-content p{line-height:2;white-space:pre-line;margin-top:15px}
-footer{text-align:center;padding:25px;color:#555;margin-top:45px;background:#efece4;border-top:1px solid #e2ddd0;font-weight:600}
-@media(max-width:600px){header h1{font-size:1.6rem}.audio-bar{flex-direction:column}.audio-bar audio{width:100%}}
+body{background:var(--bg);color:var(--txt);line-height:1.8}
+header{background:linear-gradient(135deg,#08261d,#144d3c);color:#fff;padding:25px 20px;border-bottom:4px solid var(--g)}
+.top-bar{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo-area h1{font-family:'Amiri',serif;font-size:1.9rem;color:#fdfbf7}
+.logo-area p{font-size:.92rem;color:#d1fae5;opacity:.9}
+.ask-btn{background:var(--g);color:#08261d;padding:9px 20px;border-radius:25px;font-weight:700;text-decoration:none;font-size:.9rem;cursor:pointer;border:none}
+nav{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
+nav ul{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;list-style:none;padding:10px 15px;gap:6px}
+nav ul li a{color:#374151;font-weight:700;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.9rem;transition:.2s}
+nav ul li a:hover,nav ul li a.active{background:var(--p);color:#fff}
+.main-layout{max-width:1200px;margin:25px auto;padding:0 15px;display:grid;grid-template-columns:1fr 330px;gap:25px}
+.box{background:var(--card);border-radius:14px;padding:25px;box-shadow:0 3px 15px rgba(0,0,0,.04);border:1px solid #e5e0d5;margin-bottom:22px}
+.lesson-header{border-bottom:1px solid #eee;padding-bottom:15px;margin-bottom:20px}
+.lesson-header .cat-tag{background:#eef6f3;color:var(--p);padding:3px 12px;border-radius:15px;font-size:.8rem;font-weight:700}
+.lesson-header h2{font-family:'Amiri',serif;font-size:1.75rem;color:var(--p);margin:10px 0 6px}
+.meta-info{font-size:.85rem;color:#6b7280;display:flex;gap:15px;flex-wrap:wrap}
+/* Advanced Audio Player */
+.player-box{background:#f8f6f0;border:1px solid #e2dccd;border-radius:12px;padding:18px;margin-bottom:20px}
+.player-box audio{width:100%;height:40px;margin-bottom:12px}
+.player-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ctrl-group{display:flex;gap:8px}
+.c-btn{background:#fff;border:1px solid #d1c9b8;color:var(--p);padding:5px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.85rem}
+.c-btn:hover{background:var(--p);color:#fff}
+.dl-btn{background:var(--p);color:#fff;padding:6px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.88rem}
+/* Share Bar */
+.share-box{background:#faf9f5;border-radius:10px;padding:14px;border:1px dashed #d6cebd;margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.share-btns{display:flex;gap:8px;flex-wrap:wrap}
+.s-btn{padding:6px 12px;border-radius:6px;font-size:.82rem;font-weight:700;text-decoration:none;color:#fff;cursor:pointer;border:none}
+.wa{background:#25D366}.tg{background:#0088cc}.tw{background:#1DA1F2}.cp{background:#4b5563}
+/* Transcript */
+.transcript{line-height:2;font-size:1.05rem;white-space:pre-line;color:#1f2937;margin-top:15px}
+/* Sidebar */
+.side-title{font-family:'Amiri',serif;font-size:1.35rem;color:var(--p);border-bottom:2px solid var(--g);padding-bottom:8px;margin-bottom:15px}
+.side-list{list-style:none}
+.side-list li{padding:10px 0;border-bottom:1px solid #f0ece1}
+.side-list li a{color:#1f2937;text-decoration:none;font-weight:600;font-size:.92rem;cursor:pointer;display:block}
+.side-list li a:hover{color:var(--s)}
+.promo-card{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border-radius:12px;padding:20px;margin-bottom:20px}
+.promo-card h4{font-family:'Amiri',serif;font-size:1.3rem;color:var(--g);margin-bottom:6px}
+.promo-card p{font-size:.88rem;opacity:.9;margin-bottom:12px}
+.promo-card a{display:inline-block;background:var(--g);color:#08261d;padding:6px 15px;border-radius:20px;font-weight:700;text-decoration:none;font-size:.85rem}
+footer{background:#08261d;color:#d1d5db;padding:35px 20px;margin-top:40px;border-top:4px solid var(--g)}
+.footer-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+footer h4{color:var(--g);font-family:'Amiri',serif;font-size:1.3rem;margin-bottom:10px}
+.copy-note{text-align:center;margin-top:25px;padding-top:15px;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem}
+@media(max-width:850px){.main-layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <h1>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</h1>
-  <p>دروس علمية · شروح صوتية ومفرغة · فتاوى · كتب</p>
-  <div class="search-box"><input type="text" id="searchInput" onkeyup="renderAll()" placeholder="ابحث في الدروس، الفوائد، والفتاوى..."></div>
+  <div class="top-bar">
+    <div class="logo-area">
+      <h1>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</h1>
+      <p>يعنى بنشر العلم الشرعي الصحيح من دروس وفتاوى وخطب ومؤلفات</p>
+    </div>
+    <button class="ask-btn" onclick="alert('يمكنكم إرسال أسئلتكم العلمية عبر صفحة التواصل الرسمية للشيخ.')">✉ أرسل سؤالاً</button>
+  </div>
 </header>
+
 <nav>
   <ul>
-    <li><a class="active" onclick="setCategory('all',this)">الكل</a></li>
-    <li><a onclick="setCategory('التوحيد',this)">التوحيد</a></li>
-    <li><a onclick="setCategory('الفقه',this)">الفقه</a></li>
-    <li><a onclick="setCategory('الحديث',this)">الحديث</a></li>
-    <li><a onclick="setCategory('التفسير',this)">التفسير</a></li>
-    <li><a onclick="setCategory('المنهج',this)">المنهج</a></li>
+    <li><a class="active" onclick="filterTab('all',this)">الرئيسية</a></li>
+    <li><a onclick="filterTab('التوحيد',this)">الدروس العلمية</a></li>
+    <li><a onclick="filterTab('الخطب',this)">الخطب والمحاضرات</a></li>
+    <li><a onclick="filterTab('الفتاوى',this)">الفتاوى</a></li>
+    <li><a onclick="filterTab('الصوتيات',this)">الصوتيات</a></li>
+    <li><a onclick="filterTab('المكتبة',this)">مكتبة الشيخ</a></li>
+    <li><a onclick="showBio()">التعريف بالشيخ</a></li>
   </ul>
 </nav>
-<div class="container">
-  <h2 class="section-title">الدروس والشروح العلمية</h2>
-  <div class="grid" id="lessonsContainer"></div>
-  <h2 class="section-title">الفتاوى المختارة</h2>
-  <div id="fatwasContainer"></div>
-  <h2 class="section-title">المكتبة المقروءة (PDF)</h2>
-  <div class="grid" id="booksContainer"></div>
+
+<div class="main-layout">
+  <!-- المحتوى الرئيسي -->
+  <main>
+    <div class="box" id="activeLessonBox">
+      <div class="lesson-header">
+        <span class="cat-tag" id="lCat">التوحيد</span>
+        <h2 id="lTitle">شرح القواعد الأربع - الدرس الأول</h2>
+        <div class="meta-info">
+          <span>🎙️ فضيلة الشيخ أبو حاتم يوسف العنابي الجزائري</span>
+          <span>📂 سلسلة شرح القواعد الأربع</span>
+        </div>
+      </div>
+
+      <!-- المشغل الصوتي المتطور -->
+      <div class="player-box">
+        <audio id="mainAudio" controls></audio>
+        <div class="player-controls">
+          <div class="ctrl-group">
+            <button class="c-btn" onclick="skipTime(-10)">-10 ثوانٍ ⏪</button>
+            <button class="c-btn" onclick="skipTime(10)">⏩ +10 ثوانٍ</button>
+            <button class="c-btn" id="speedBtn" onclick="changeSpeed()">السرعة: 1x</button>
+          </div>
+          <a id="directDl" class="dl-btn" href="#" target="_blank">⬇ تنزيل MP3</a>
+        </div>
+      </div>
+
+      <h3 style="color:var(--p);font-size:1.15rem">📄 التفريغ والفوائد العلمية:</h3>
+      <div class="transcript" id="lTranscript"></div>
+
+      <!-- شريط المشاركة -->
+      <div class="share-box">
+        <span style="font-weight:700;color:var(--p);font-size:.9rem">شارك هذا المحتوى (الدال على الخير كفاعله):</span>
+        <div class="share-btns">
+          <button class="s-btn wa" onclick="shareTo('wa')">واتساب</button>
+          <button class="s-btn tg" onclick="shareTo('tg')">تيليجرام</button>
+          <button class="s-btn tw" onclick="shareTo('tw')">تويتر</button>
+          <button class="s-btn cp" onclick="copyPageLink(this)">نسخ الرابط</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- قائمة بقية الدروس -->
+    <div class="box">
+      <h3 class="side-title">📚 جميع دروس السلسلة والمواد العلمية</h3>
+      <ul class="side-list" id="allLessonsList"></ul>
+    </div>
+  </main>
+
+  <!-- الشريط الجانبي -->
+  <aside>
+    <div class="promo-card">
+      <h4>📖 مكتبة الشيخ المقروءة</h4>
+      <p>تصفح وحمّل المتون العلمية والشروح المفرغة بصيغة PDF.</p>
+      <a href="https://archive.org" target="_blank">زيارة المكتبة ←</a>
+    </div>
+
+    <div class="box">
+      <h3 class="side-title">🎤 أحدث الدروس والصوتيات</h3>
+      <ul class="side-list" id="sideLessons"></ul>
+    </div>
+
+    <div class="box">
+      <h3 class="side-title">💬 أحدث الفتاوى</h3>
+      <ul class="side-list" id="sideFatwas"></ul>
+    </div>
+  </aside>
 </div>
-<footer><p>جميع الحقوق محفوظة © الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</p></footer>
-<div class="audio-bar" id="audioBar"><span id="audioTitle"></span><audio id="audioPlayer" controls></audio></div>
-<div class="modal" id="textModal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal-content"><span class="close-btn" onclick="document.getElementById('textModal').style.display='none'">&times;</span><h3 id="modalTitle"></h3><p id="modalBody"></p></div>
-</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>التعريف بالموقع</h4>
+      <p style="font-size:.9rem">الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري، يعنى بنشر العلم الشرعي المؤصل على منهج السلف الصالح.</p>
+    </div>
+    <div>
+      <h4>أقسام الموقع</h4>
+      <p style="font-size:.9rem">الدروس العلمية · الخطب والمحاضرات · الفتاوى · مكتبة الشيخ</p>
+    </div>
+  </div>
+  <div class="copy-note">جميع الحقوق محفوظة © الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</div>
+</footer>
+
 <script src="data.js"></script>
 <script>
-const baseDownload="https://"+"archive.org/download/"+archiveFolder+"/";
-const baseDetails="https://"+"archive.org/details/";
-let currentCategory='all';
-function setCategory(c,e){currentCategory=c;document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));e.classList.add('active');renderAll()}
-function playAudio(t,f){document.getElementById('audioTitle').innerText=t;const p=document.getElementById('audioPlayer');p.src=baseDownload+f;document.getElementById('audioBar').style.display='flex';p.play()}
-function openModal(t,c){document.getElementById('modalTitle').innerText=t;document.getElementById('modalBody').innerText=c;document.getElementById('textModal').style.display='flex'}
-function renderAll(){
-  const q=document.getElementById('searchInput').value.toLowerCase();
-  document.getElementById('lessonsContainer').innerHTML=siteData.lessons.filter(i=>(currentCategory==='all'||i.category===currentCategory)&&(i.title.toLowerCase().includes(q)||i.transcript.toLowerCase().includes(q))).map(i=>`<div class="card"><div><span class="badge">${i.category}</span><h3>${i.title}</h3><p>${i.description}</p></div><div class="actions"><button class="btn-play" onclick="playAudio('${i.title}','${i.fileName}')">▶ استماع</button><a class="btn-download" href="${baseDownload+i.fileName}" target="_blank">⬇ تحميل</a><button class="btn-text" onclick="openModal('${i.title}',\`${i.transcript}\`)">📄 الفوائد</button></div></div>`).join('');
-  document.getElementById('fatwasContainer').innerHTML=siteData.fatwas.filter(i=>(currentCategory==='all'||i.category===currentCategory)&&(i.question.toLowerCase().includes(q)||i.answer.toLowerCase().includes(q))).map(i=>`<div class="fatwa-item"><strong>${i.question}</strong><div><button onclick="openModal('${i.question}',\`${i.answer}\`)">قراءة الجواب ←</button></div></div>`).join('');
-  document.getElementById('booksContainer').innerHTML=siteData.books.filter(i=>(currentCategory==='all'||i.category===currentCategory)&&i.title.toLowerCase().includes(q)).map(i=>`<div class="card"><div><span class="badge">${i.category}</span><h3>📖 ${i.title}</h3><p>${i.info}</p></div><div class="actions"><a class="btn-download" href="${baseDetails+i.detailsId}" target="_blank">🔗 فتح في أرشيف</a></div></div>`).join('');
+const baseDl = "https://" + "archive.org/download/" + archiveFolder + "/";
+const audio = document.getElementById('mainAudio');
+let speeds = [1, 1.25, 1.5, 2], sIdx = 0;
+
+function loadLesson(index) {
+  const item = siteData.lessons[index];
+  if (!item) return;
+  document.getElementById('lCat').innerText = item.category;
+  document.getElementById('lTitle').innerText = item.title;
+  document.getElementById('lTranscript').innerText = item.transcript;
+  const fullUrl = baseDl + item.fileName;
+  audio.src = fullUrl;
+  document.getElementById('directDl').href = fullUrl;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-renderAll();
-</script>
-</body>
-</html>
+
+function skipTime(sec) { audio.currentTime += sec; }
+function changeSpeed() {
+  sIdx = (sIdx + 1) % speeds.length;
+  audio.playbackRate = speeds[sIdx];
+  document.getElementById('speedBtn').innerText = "السرعة: " + speeds[sIdx] + "x";
+}
+
+function shareTo(platform) {
+  const url = encodeURIComponent(window.location.href);
+  const text = encodeURIComponent(document.getElementById('lTitle').innerText);
+  if (platform === 'wa') window.open(`https://whatsapp.com{text}%20${url}`);
+  if (platform === 'tg') window.open(`https://t.me{url}&text=${text}`);
+  if (platform === 'tw') window.open(`https://twitter.com{text}&url=${url}`);
+}
+
+function copyPageLink(btn) {
+navigator.clipboard.writeText(window.location.href);
+btn.innerText = "تم النسخ! ✓";
+setTimeout(() => btn.innerText = "نسخ الرابط", 2000);
+}
+function showBio() {
+document.getElementById('lCat').innerText = "التعريف بالشيخ";
+document.getElementById('lTitle').innerText = "نبذة عن فضيلة الشيخ أبي حاتم يوسف العنابي الجزائري";
+document.getElementById('lTranscript').innerText = "فضيلة الشيخ أبو حاتم يوسف العنابي الجزائري، من طلبة العلم والدعاة إلى السنة والتوحيد في الجزائر، له دروس علمية منهجية في العقيدة والتوحيد والفقه والحديث وعلوم الآلة.";
+}
+function filterTab(cat, el) {
+document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+el.classList.add('active');
+}
+function initSite() {
+if (typeof siteData === 'undefined') return;
+loadLesson(0);
+const listHTML = siteData.lessons.map((l, idx) => <li><a onclick="loadLesson(${idx})">▶ ${l.title}</a></li>).join('');
+document.getElementById('allLessonsList').innerHTML = listHTML;
+document.getElementById('sideLessons').innerHTML = listHTML;
+document.getElementById('sideFatwas').innerHTML = siteData.fatwas.map(f => <li><a onclick="alert('${f.answer.replace(/'/g, "\\'")}')">• ${f.question}</a></li>).join('');
+}
+initSite();
