@@ -59,7 +59,7 @@ footer { text-align:center; padding:25px; color:#666; font-size:.9rem; margin-to
 <nav>
   <ul>
     <li><a class="active" onclick="setCategory('all', this)">الكل</a></li>
-    <li><a onclick="setCategory('العقيدة', this)">العقيدة</a></li>
+    <li><a onclick="setCategory('التوحيد', this)">التوحيد</a></li>
     <li><a onclick="setCategory('الفقه', this)">الفقه</a></li>
     <li><a onclick="setCategory('الحديث', this)">الحديث</a></li>
     <li><a onclick="setCategory('التفسير', this)">التفسير</a></li>
@@ -99,26 +99,53 @@ footer { text-align:center; padding:25px; color:#666; font-size:.9rem; margin-to
 const siteData = {
   lessons: [
     {
-      category: "العقيدة",
-      title: "شرح القواعد الأربع للإمام محمد بن عبد الوهاب النجدي",
-      description: "سلسلة دروس علمية في شرح رسالة القواعد الأربع في توحيد العبادة وبيان حقيقة الشرك.",
-      audioUrl: "",
-      downloadZipUrl: "https://archive.org/compress/02_20261230/formats=VBR%20MP3&file=/02_20261230.zip",
-      transcript: "شرح القواعد الأربع للإمام المجدد محمد بن عبد الوهاب رحمه الله تعالى.\n\n(يمكنك إضافة التفريغ النصي الكامل للدروس هنا)."
+      category: "التوحيد",
+      title: "شرح القواعد الأربع - الدرس الأول",
+      description: "سلسلة شرح القواعد الأربع للإمام محمد بن عبد الوهاب النجدي رحمه الله.",
+      audioUrl: "https://archive.org/download/02_20261230/01.mp3",
+      transcript: "الدرس الأول من شرح القواعد الأربع للإمام المجدد محمد بن عبد الوهاب رحمه الله تعالى.\n\n(يمكنك إضافة التفريغ النصي الكامل للدرس الأول هنا)."
+    },
+    {
+      category: "التوحيد",
+      title: "شرح القواعد الأربع - الدرس الثاني",
+      description: "تابع شرح مقدمة المصنف رحمه الله في بيان معنى الولاية والاستغفار والحنيفية.",
+      audioUrl: "https://archive.org/download/02_20261230/02.mp3",
+      transcript: "أبرز محاور الدرس الثاني:\n- بيان معنى الولاية: وهي الحب والقرب المستلزم للنصرة والتأييد.\n- شرح الدلالات الثلاث (المطابقة، التضمن، الالتزام) وتطبيقها على أسماء الله وصفاته.\n- معنى الاستغفار: طلب محو الذنب وإزالة أثره والوقاية من شره.\n- معنى الحنيفية ملة إبراهيم: الإقبال على الله بالتوحيد والإعراض عما سواه.\n- تعريف العبادة والفرق بين العبادة والتوحيد."
+    },
+    {
+      category: "التوحيد",
+      title: "شرح القواعد الأربع - الدرس الثالث",
+      description: "بيان أقسام التوحيد الثلاثة وتعريف الشرك والفرق بين الشرك الأكبر والأصغر.",
+      audioUrl: "https://archive.org/download/02_20261230/03.mp3",
+      transcript: "أبرز محاور الدرس الثالث:\n- تعريف التوحيد لغة وشرعاً: إفراد الله بما يختص به من الألوهية والربوبية والأسماء والصفات.\n- بيان حقيقة الشرك: تسوية غير الله بالله فيما هو من خصائص الله.\n- ضابط الأسباب الشرعية والقدرية وبيان حكم التمائم والأسباب الموهومة.\n- الفروق الجوهرية بين الشرك الأكبر والشرك الأصغر في إحباط العمل والمشيئة."
+    },
+    {
+      category: "التوحيد",
+      title: "شرح القواعد الأربع - الدرس الرابع",
+      description: "سلسلة شرح القواعد الأربع للإمام محمد بن عبد الوهاب النجدي رحمه الله.",
+      audioUrl: "https://archive.org/download/02_20261230/04.mp3",
+      transcript: "الدرس الرابع من شرح القواعد الأربع للإمام المجدد محمد بن عبد الوهاب رحمه الله تعالى.\n\n(يمكنك إضافة التفريغ النصي الكامل للدرس الرابع هنا)."
+    },
+    {
+      category: "التوحيد",
+      title: "شرح القواعد الأربع - الدرس الخامس",
+      description: "سلسلة شرح القواعد الأربع للإمام محمد بن عبد الوهاب النجدي رحمه الله.",
+      audioUrl: "https://archive.org/download/02_20261230/05%20%281%29.mp3",
+      transcript: "الدرس الخامس من شرح القواعد الأربع للإمام المجدد محمد بن عبد الوهاب رحمه الله تعالى.\n\n(يمكنك إضافة التفريغ النصي الكامل للدرس الخامس هنا)."
     }
   ],
   fatwas: [
     {
-      category: "العقيدة",
-      question: "ما هي القاعدة الأولى من القواعد الأربع؟",
-      answer: "الجواب: أن تعلم أن الكفار الذين قاتلهم رسول الله صلى الله عليه وسلم مقرون بأن الله تعالى هو الخالق الرازق المدبر، وأن ذلك لم يدخلهم في الإسلام."
+      category: "التوحيد",
+      question: "ما الفرق بين الشرك الأكبر والشرك الأصغر؟",
+      answer: "الجواب: الشرك الأكبر هو تسوية غير الله بالله فيما هو من خصائص الله وصرف العبادة لغير الله، وهو يحبط جميع الأعمال ويخلد صاحبه في النار ولا يدخل تحت المشيئة. أما الشرك الأصغر فهو كل ما أطلق عليه الشارع أنه شرك ولم يصل إلى صرف العبادة لغير الله، كالتعلق بالأسباب الموهومة واليسير من الرياء، وهو يحبط العمل الذي قارنه فقط."
     }
   ],
   books: [
     {
-      category: "العقيدة",
+      category: "التوحيد",
       title: "متن القواعد الأربع للإمام محمد بن عبد الوهاب",
-      info: "صفحة المادة في موقع أرشيف الإنترنت",
+      info: "صفحة السلسلة الصوتية الكاملة في موقع أرشيف الإنترنت",
       downloadUrl: "https://archive.org"
     }
   ]
@@ -132,7 +159,6 @@ function setCategory(cat, el) {
   renderAll();
 }
 function playAudio(title, url) {
-  if (!url) { return; }
   const bar = document.getElementById('audioBar');
   const player = document.getElementById('audioPlayer');
   document.getElementById('audioTitle').innerText = title;
@@ -141,25 +167,30 @@ function playAudio(title, url) {
   player.play();
 }
 function openModal(title, content) {
-  document.getElementById('modalTitle').innerText = title;
-  document.getElementById('modalBody').innerText = content;
-  document.getElementById('textModal').style.display = 'flex';
+document.getElementById('modalTitle').innerText = title;
+document.getElementById('modalBody').innerText = content;
+document.getElementById('textModal').style.display = 'flex';
 }
 function renderAll() {
-  const query = document.getElementById('searchInput').value.toLowerCase();
-  document.getElementById('lessonsContainer').innerHTML = siteData.lessons
-    .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.title.toLowerCase().includes(query) || i.transcript.toLowerCase().includes(query)))
-    .map(i => `<div class="card"><div><span class="badge">${i.category}</span><h3>${i.title}</h3><p>${i.description}</p></div><div class="actions">${i.audioUrl ? `<button class="btn-play" onclick="playAudio('${i.title}', '${i.audioUrl}')">▶ استماع</button>` : ''}${i.downloadZipUrl ? `<a class="btn-download" href="${i.downloadZipUrl}" target="_blank">⬇ تحميل الصوتيات (MP3)</a>` : ''}<button class="btn-text" onclick="openModal('${i.title}', \`${i.transcript}\`)">📄 التفريغ</button></div></div>`).join('');
+const query = document.getElementById('searchInput').value.toLowerCase();
+document.getElementById('lessonsContainer').innerHTML = siteData.lessons
+.filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.title.toLowerCase().includes(query) || i.transcript.toLowerCase().includes(query)))
+.map(i => `
 
-  document.getElementById('fatwasContainer').innerHTML = siteData.fatwas
-    .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.question.toLowerCase().includes(query) || i.answer.toLowerCase().includes(query)))
-    .map(i => `<div class="fatwa-item"><span class="q">${i.question}</span><div><span class="cat">${i.category}</span><button onclick="openModal('${i.question}', \`${i.answer}\`)">قراءة الجواب ←</button></div></div>`).join('');
 
-  document.getElementById('booksContainer').innerHTML = siteData.books
-    .filter(i => (currentCategory === 'all' || i.category === currentCategory) && i.title.toLowerCase().includes(query))
-    .map(i => `<div class="card"><div><span class="badge">${i.category}</span><h3>📖 ${i.title}</h3><p>${i.info}</p></div><div class="actions"><a class="btn-download" href="${i.downloadUrl}" target="_blank">🔗 فتح الصفحة في أرشيف</a></div></div>`).join('');
+${i.category}
+${i.title}
+${i.description}
+▶ استماع
+⬇ تحميل
+📄 الفوائد
+
+`).join('');
+document.getElementById('fatwasContainer').innerHTML = siteData.fatwas
+.filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.question.toLowerCase().includes(query) || i.answer.toLowerCase().includes(query)))
+.map(i => <div class="fatwa-item"><span class="q">${i.question}</span><div><span class="cat">${i.category}</span><button onclick="openModal('${i.question}', \${i.answer}`)">قراءة الجواب ←`).join('');
+document.getElementById('booksContainer').innerHTML = siteData.books
+.filter(i => (currentCategory === 'all' || i.category === currentCategory) && i.title.toLowerCase().includes(query))
+.map(i => <div class="card"><div><span class="badge">${i.category}</span><h3>📖 ${i.title}</h3><p>${i.info}</p></div><div class="actions"><a class="btn-download" href="${i.downloadUrl}" target="_blank">🔗 فتح في أرشيف</a></div></div>).join('');
 }
 renderAll();
-</script>
-</body>
-</html>
