@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منارة العلم | الدروس العلمية والفتاوى والكتب</title>
-<meta name="description" content="موقع علمي لنشر الدروس الصوتية والشروح المفرغة والفتاوى الشرعية والكتب العلمية.">
+<title>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</title>
+<meta name="description" content="الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري - دروس علمية، شروح صوتية ومفرغة، فتاوى، وكتب.">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
 body { background:#f5f7fa; color:#222; line-height:1.7; padding-bottom: 90px; }
 header { background: linear-gradient(135deg,#1a3a2a,#2d6a4f); color:#fff; padding:45px 20px 35px; text-align:center; }
-header h1 { font-size:2.2rem; margin-bottom:8px; }
-header p { opacity:.85; font-size:1.05rem; }
+header h1 { font-size:2rem; margin-bottom:8px; }
+header p { opacity:.9; font-size:1.05rem; }
 .search-box { max-width:600px; margin:20px auto 0; display:flex; gap:8px; }
 .search-box input { flex:1; padding:12px 18px; border:none; border-radius:30px; font-size:1rem; outline:none; box-shadow: 0 4px 12px rgba(0,0,0,.1); }
 nav { background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.06); position:sticky; top:0; z-index:100; }
@@ -25,8 +25,8 @@ nav ul li a:hover, nav ul li a.active { background:#2d6a4f; color:#fff; }
 .card .badge { display:inline-block; background:#e9f5ef; color:#2d6a4f; padding:3px 12px; border-radius:20px; font-size:.8rem; margin-bottom:10px; font-weight:600; width:fit-content; }
 .card h3 { font-size:1.15rem; margin-bottom:8px; color:#1a3a2a; }
 .card p { color:#666; font-size:.92rem; margin-bottom:15px; }
-.card .actions { display:flex; gap:10px; border-top:1px solid #eee; padding-top:12px; }
-.btn-play, .btn-text, .btn-download { flex:1; text-align:center; padding:9px; border-radius:8px; font-size:.85rem; font-weight:600; cursor:pointer; border:none; transition:.2s; text-decoration:none; display:inline-block; }
+.card .actions { display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid #eee; padding-top:12px; }
+.btn-play, .btn-text, .btn-download { flex:1; text-align:center; padding:9px 10px; border-radius:8px; font-size:.85rem; font-weight:600; cursor:pointer; border:none; transition:.2s; text-decoration:none; display:inline-block; }
 .btn-play { background:#2d6a4f; color:#fff; }
 .btn-text { background:#f0f4f8; color:#1a3a2a; }
 .btn-download { background:#d4a373; color:#1a3a2a; }
@@ -42,16 +42,17 @@ nav ul li a:hover, nav ul li a.active { background:#2d6a4f; color:#fff; }
 .close-btn { position:absolute; top:15px; left:20px; font-size:1.6rem; cursor:pointer; color:#888; }
 .modal-content h3 { color:#1a3a2a; margin-bottom:15px; padding-left:30px; border-bottom:1px solid #eee; padding-bottom:10px; }
 .modal-content p { color:#222; line-height:2; white-space:pre-line; font-size:1.05rem; }
-@media(max-width:600px){ .audio-bar { flex-direction:column; padding:10px; } .audio-bar audio { width:100%; } }
+footer { text-align:center; padding:25px; color:#666; font-size:.9rem; margin-top:40px; border-top:1px solid #e2e8f0; }
+@media(max-width:600px){ header h1 { font-size:1.5rem; } .audio-bar { flex-direction:column; padding:10px; } .audio-bar audio { width:100%; } }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>📚 منارة العلم</h1>
+  <h1>موقع فضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</h1>
   <p>دروس علمية · شروح صوتية ومفرغة · فتاوى · كتب</p>
   <div class="search-box">
-    <input type="text" id="searchInput" onkeyup="renderAll()" placeholder="ابحث في العناوين، التفريغ النصي، أو الفتاوى...">
+    <input type="text" id="searchInput" onkeyup="renderAll()" placeholder="ابحث في الدروس، الشروح، أو الفتاوى...">
   </div>
 </header>
 
@@ -62,6 +63,7 @@ nav ul li a:hover, nav ul li a.active { background:#2d6a4f; color:#fff; }
     <li><a onclick="setCategory('الفقه', this)">الفقه</a></li>
     <li><a onclick="setCategory('الحديث', this)">الحديث</a></li>
     <li><a onclick="setCategory('التفسير', this)">التفسير</a></li>
+    <li><a onclick="setCategory('المنهج', this)">المنهج</a></li>
   </ul>
 </nav>
 
@@ -75,6 +77,10 @@ nav ul li a:hover, nav ul li a.active { background:#2d6a4f; color:#fff; }
   <h2 class="section-title">المكتبة المقروءة (PDF)</h2>
   <div class="grid" id="booksContainer"></div>
 </div>
+
+<footer>
+  <p>جميع الحقوق محفوظة © موقع فضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</p>
+</footer>
 
 <div class="audio-bar" id="audioBar">
   <span id="audioTitle">عنوان الدرس</span>
@@ -90,41 +96,30 @@ nav ul li a:hover, nav ul li a.active { background:#2d6a4f; color:#fff; }
 </div>
 
 <script>
-// === هنا تضع دروسك وفتاويك وكتبك وروابط أرشيف ===
+// === قاعدة بيانات الموقع: أضف دروسك وفتاويك وكتبك هنا ===
 const siteData = {
   lessons: [
     {
       category: "العقيدة",
-      title: "شرح العقيدة الطحاوية - الدرس الأول",
-      description: "مقدمة في أهمية علم العقيدة ومنهج أهل السنة والجماعة.",
-      audioUrl: "https://soundhelix.com",
-      transcript: "الحمد لله رب العالمين، والصلاة والسلام على نبينا محمد...\n\nهذا نص التفريغ الصوتي للدرس الأول."
-    },
-    {
-      category: "الفقه",
-      title: "شرح زاد المستقنع - كتاب الطهارة",
-      description: "أحكام المياه وأنواعها وما يصح به التطهر.",
-      audioUrl: "https://soundhelix.com",
-      transcript: "باب المياه: الماء طهور لا يرفع الحدث ولا يزيل الخبث الطارئ غيره..."
+      title: "شرح القواعد الأربع للإمام محمد بن عبد الوهاب النجدي",
+      description: "سلسلة دروس علمية في شرح رسالة القواعد الأربع في توحيد العبادة وبيان حقيقة الشرك.",
+      audioUrl: "", // ضع هنا رابط MP3 المباشر للدرس الواحد إذا أردت تشغيله داخل الصفحة
+      downloadZipUrl: "https://archive.org/compress/02_20261230/formats=VBR%20MP3&file=/02_20261230.zip",
+      transcript: "شرح القواعد الأربع للإمام المجدد محمد بن عبد الوهاب رحمه الله تعالى.\n\n(يمكنك إضافة التفريغ النصي الكامل للدروس هنا ليظهر للزوار وتقرأه محركات البحث)."
     }
   ],
   fatwas: [
     {
-      category: "الفقه",
-      question: "ما حكم ترك صلاة الجماعة لغير عذر؟",
-      answer: "الجواب: صلاة الجماعة واجبة على الرجال القادرين في المسجد على القول الراجح من أقوال أهل العلم."
-    },
-    {
       category: "العقيدة",
-      question: "ما هي شروط التوبة الصادقة؟",
-      answer: "الجواب: للتوبة ثلاثة شروط: الإقلاع عن الذنب، والندم على فعله، والعزم على عدم العودة إليه."
+      question: "ما هي القاعدة الأولى من القواعد الأربع؟",
+      answer: "الجواب: أن تعلم أن الكفار الذين قاتلهم رسول الله صلى الله عليه وسلم مقرون بأن الله تعالى هو الخالق الرازق المدبر، وأن ذلك لم يدخلهم في الإسلام."
     }
   ],
   books: [
     {
       category: "العقيدة",
-      title: "متن العقيدة الطحاوية (نسخة مشكولة)",
-      info: "PDF · 45 صفحة",
+      title: "متن القواعد الأربع للإمام محمد بن عبد الوهاب",
+      info: "نسخة مقروءة للطباعة والمراجعة",
       downloadUrl: "https://archive.org"
     }
   ]
@@ -138,6 +133,10 @@ function setCategory(cat, el) {
   renderAll();
 }
 function playAudio(title, url) {
+  if (!url) {
+    alert("يرجى تحميل السلسلة الصوتية من زر التحميل، أو إضافة رابط MP3 المباشر للدرس.");
+    return;
+  }
   const bar = document.getElementById('audioBar');
   const player = document.getElementById('audioPlayer');
   document.getElementById('audioTitle').innerText = title;
@@ -154,7 +153,19 @@ function renderAll() {
   const query = document.getElementById('searchInput').value.toLowerCase();
   document.getElementById('lessonsContainer').innerHTML = siteData.lessons
     .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.title.toLowerCase().includes(query) || i.transcript.toLowerCase().includes(query)))
-    .map(i => `<div class="card"><div><span class="badge">${i.category}</span><h3>${i.title}</h3><p>${i.description}</p></div><div class="actions"><button class="btn-play" onclick="playAudio('${i.title}', '${i.audioUrl}')">▶ استماع</button><button class="btn-text" onclick="openModal('${i.title}', \`${i.transcript}\`)">📄 التفريغ</button></div></div>`).join('');
+    .map(i => `
+      <div class="card">
+        <div>
+          <span class="badge">${i.category}</span>
+          <h3>${i.title}</h3>
+          <p>${i.description}</p>
+        </div>
+        <div class="actions">
+          ${i.audioUrl ? `<button class="btn-play" onclick="playAudio('${i.title}', '${i.audioUrl}')">▶ استماع</button>` : ''}
+          ${i.downloadZipUrl ? `<a class="btn-download" href="${i.downloadZipUrl}" target="_blank">⬇ تحميل الصوتيات (MP3)</a>` : ''}
+          <button class="btn-text" onclick="openModal('${i.title}', \`${i.transcript}\`)">📄 التفريغ</button>
+        </div>
+      </div>`).join('');
 
   document.getElementById('fatwasContainer').innerHTML = siteData.fatwas
     .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.question.toLowerCase().includes(query) || i.answer.toLowerCase().includes(query)))
@@ -162,9 +173,3 @@ function renderAll() {
 
   document.getElementById('booksContainer').innerHTML = siteData.books
     .filter(i => (currentCategory === 'all' || i.category === currentCategory) && i.title.toLowerCase().includes(query))
-    .map(i => `<div class="card"><div><span class="badge">${i.category}</span><h3>📖 ${i.title}</h3><p>${i.info}</p></div><div class="actions"><a class="btn-download" href="${i.downloadUrl}" target="_blank">⬇ تحميل الكتاب</a></div></div>`).join('');
-}
-renderAll();
-</script>
-</body>
-</html>
