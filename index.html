@@ -1,56 +1,110 @@
-const archiveFolder = "02_20261230";
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+body { background:#f5f7fa; color:#222; line-height:1.7; padding-bottom:90px; }
+header { background:linear-gradient(135deg,#1a3a2a,#2d6a4f); color:#fff; padding:45px 20px 35px; text-align:center; }
+header h1 { font-size:1.9rem; margin-bottom:8px; }
+.search-box { max-width:600px; margin:20px auto 0; display:flex; }
+.search-box input { flex:1; padding:12px 18px; border:none; border-radius:30px; font-size:1rem; outline:none; }
+nav { background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.06); position:sticky; top:0; z-index:100; }
+nav ul { display:flex; justify-content:center; flex-wrap:wrap; list-style:none; padding:12px; gap:10px; }
+nav ul li a { color:#333; font-weight:600; padding:6px 14px; border-radius:20px; cursor:pointer; }
+nav ul li a.active { background:#2d6a4f; color:#fff; }
+.container { max-width:1150px; margin:auto; padding:20px; }
+.section-title { display:flex; align-items:center; gap:10px; margin:35px 0 20px; font-size:1.5rem; color:#1a3a2a; }
+.section-title::before { content:''; width:5px; height:26px; background:#d4a373; border-radius:3px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+.card { background:#fff; border-radius:14px; padding:22px; box-shadow:0 3px 12px rgba(0,0,0,.06); border-right:4px solid #2d6a4f; display:flex; flex-direction:column; justify-content:space-between; }
+.badge { background:#e9f5ef; color:#2d6a4f; padding:3px 12px; border-radius:20px; font-size:.8rem; margin-bottom:10px; font-weight:600; width:fit-content; }
+.card h3 { font-size:1.15rem; margin-bottom:8px; color:#1a3a2a; }
+.card p { color:#666; font-size:.92rem; margin-bottom:15px; }
+.actions { display:flex; gap:8px; border-top:1px solid #eee; padding-top:12px; }
+.btn-play, .btn-text, .btn-download { flex:1; text-align:center; padding:9px; border-radius:8px; font-size:.85rem; font-weight:600; cursor:pointer; border:none; text-decoration:none; }
+.btn-play { background:#2d6a4f; color:#fff; }
+.btn-text { background:#f0f4f8; color:#1a3a2a; }
+.btn-download { background:#d4a373; color:#1a3a2a; }
+.fatwa-item { background:#fff; border-radius:12px; padding:18px 22px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-right:3px solid #d4a373; }
+.fatwa-item button { background:#e9f5ef; border:none; color:#2d6a4f; padding:6px 14px; border-radius:15px; font-weight:600; cursor:pointer; }
+.audio-bar { position:fixed; bottom:0; left:0; right:0; background:#1a3a2a; color:#fff; padding:12px 20px; display:none; align-items:center; justify-content:space-between; gap:15px; z-index:999; }
+.audio-bar audio { flex:1; max-width:650px; height:36px; }
+.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:1000; align-items:center; justify-content:center; padding:20px; }
+.modal-content { background:#fff; max-width:700px; width:100%; border-radius:15px; padding:28px; max-height:85vh; overflow-y:auto; position:relative; }
+.close-btn { position:absolute; top:15px; left:20px; font-size:1.6rem; cursor:pointer; }
+.modal-content p { line-height:2; white-space:pre-line; margin-top:15px; }
+footer { text-align:center; padding:25px; color:#666; margin-top:40px; border-top:1px solid #e2e8f0; }
+@media(max-width:600px){ .audio-bar { flex-direction:column; } .audio-bar audio { width:100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>موقع فضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</h1>
+  <p>دروس علمية · شروح صوتية ومفرغة · فتاوى · كتب</p>
+  <div class="search-box"><input type="text" id="searchInput" onkeyup="renderAll()" placeholder="ابحث في الدروس والفتاوى..."></div>
+</header>
+<nav>
+  <ul>
+    <li><a class="active" onclick="setCategory('all', this)">الكل</a></li>
+    <li><a onclick="setCategory('التوحيد', this)">التوحيد</a></li>
+    <li><a onclick="setCategory('الفقه', this)">الفقه</a></li>
+    <li><a onclick="setCategory('الحديث', this)">الحديث</a></li>
+    <li><a onclick="setCategory('التفسير', this)">التفسير</a></li>
+  </ul>
+</nav>
+<div class="container">
+  <h2 class="section-title">الدروس والشروح العلمية</h2>
+  <div class="grid" id="lessonsContainer"></div>
+  <h2 class="section-title">الفتاوى المختارة</h2>
+  <div id="fatwasContainer"></div>
+  <h2 class="section-title">المكتبة المقروءة (PDF)</h2>
+  <div class="grid" id="booksContainer"></div>
+</div>
+<footer><p>جميع الحقوق محفوظة © موقع فضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</p></footer>
+<div class="audio-bar" id="audioBar"><span id="audioTitle"></span><audio id="audioPlayer" controls></audio></div>
+<div class="modal" id="textModal" onclick="if(event.target===this) this.style.display='none'">
+  <div class="modal-content"><span class="close-btn" onclick="document.getElementById('textModal').style.display='none'">&times;</span><h3 id="modalTitle"></h3><p id="modalBody"></p></div>
+</div>
+<script src="data.js"></script>
+<script>
+const baseDownload = "https://" + "archive.org/download/" + archiveFolder + "/";
+const baseDetails = "https://" + "archive.org/details/";
+let currentCategory = 'all';
 
-const siteData = {
-  lessons: [
-    {
-      category: "التوحيد",
-      title: "شرح القواعد الأربع - الدرس الأول",
-      description: "مقدمة الرسالة وأهمية علم التوحيد وافتتاح المؤلف بالبسملة والدعاء لطالب العلم.",
-      fileName: "01.mp3",
-      transcript: "أبرز محاور الدرس الأول:\n- شرف العلم بشرف المعلوم، وأعظم العلوم توحيد الله عز وجل.\n- حكمة افتتاح المؤلف رسالته بالبسملة اقتداءً بالكتاب العزيز وسنة الأنبياء.\n- أسلوب الدعاء لطالب العلم لتهيئته وشرح صدره لقبول الحق.\n- بيان معنى الولاية وأركانها (الحب والقرب) وأركان البراءة الشرعية (البغض والبعد)."
-    },
-    {
-      category: "التوحيد",
-      title: "شرح القواعد الأربع - الدرس الثاني",
-      description: "تابع شرح مقدمة المصنف في بيان الدلالات الثلاث والاستغفار والحنيفية والعبادة.",
-      fileName: "02.mp3",
-      transcript: "أبرز محاور الدرس الثاني:\n- بيان معنى الولاية: وهي الحب والقرب المستلزم للنصرة والتأييد.\n- شرح الدلالات الثلاث (المطابقة، التضمن، الالتزام) وتطبيقها على أسماء الله وصفاته.\n- معنى الاستغفار: طلب محو الذنب وإزالة أثره والوقاية من شره.\n- معنى الحنيفية ملة إبراهيم: الإقبال على الله بالتوحيد والإعراض عما سواه.\n- تعريف العبادة والفرق بين العبادة والتوحيد."
-    },
-    {
-      category: "التوحيد",
-      title: "شرح القواعد الأربع - الدرس الثالث",
-      description: "بيان أقسام التوحيد الثلاثة وتعريف الشرك والفرق بين الشرك الأكبر والأصغر.",
-      fileName: "03.mp3",
-      transcript: "أبرز محاور الدرس الثالث:\n- تعريف التوحيد لغة وشرعاً: إفراد الله بما يختص به من الألوهية والربوبية والأسماء والصفات.\n- بيان حقيقة الشرك: تسوية غير الله بالله فيما هو من خصائص الله.\n- ضابط الأسباب الشرعية والقدرية وبيان حكم التمائم والأسباب الموهومة.\n- الفروق الجوهرية بين الشرك الأكبر والشرك الأصغر في إحباط العمل والمشيئة."
-    },
-    {
-      category: "التوحيد",
-      title: "شرح القواعد الأربع - الدرس الرابع",
-      description: "تابع شرح مقدمة الرسالة: البركة والشكر والصبر والاستغفار وعلاقتها بالتوحيد.",
-      fileName: "04.mp3",
-      transcript: "أبرز محاور الدرس الرابع:\n- معنى البركة: ثبوت الخير الإلهي في العبد وكثرته ودوامه.\n- أركان الشكر الثلاثة: الاعتراف بالقلب، والثناء باللسان، والانقياد بالجوارح.\n- أركان الصبر الثلاثة: حبس النفس عن التسخط، وحبس اللسان عن الشكوى، وحبس الجوارح عن المعصية.\n- العلاقة بين التوحيد والاستغفار: التوحيد يمحو أصل الشرك والاستغفار يمحو فروعه."
-    },
-    {
-      category: "التوحيد",
-      title: "شرح القواعد الأربع - الدرس الخامس",
-      description: "شرح القاعدة الثالثة والقاعدة الرابعة في التسوية بين المعبودات وشدة شرك المتأخرين.",
-      fileName: "05%20%281%29.mp3",
-      transcript: "أبرز محاور الدرس الخامس:\n- القاعدة الثالثة: النبي صلى الله عليه وسلم قاتل المشركين جميعاً ولم يفرق بين من يعبد الملائكة أو الأنبياء أو الصالحين أو الأشجار والأحجار.\n- العبرة بالحقائق لا بالمسميات.\n- القاعدة الرابعة: شرك المتأخرين أغلظ من شرك الأولين؛ لأن الأولين يخلصون في الشدة ويشركون في الرخاء، أما المتأخرون فشركهم دائم في الرخاء والشدة."
-    }
-  ],
-  fatwas: [
-    {
-      category: "التوحيد",
-      question: "ما الفرق بين الشرك الأكبر والشرك الأصغر؟",
-      answer: "الجواب: الشرك الأكبر هو تسوية غير الله بالله فيما هو من خصائص الله وصرف العبادة لغير الله، وهو يحبط جميع الأعمال ويخلد صاحبه في النار ولا يدخل تحت المشيئة. أما الشرك الأصغر فهو كل ما أطلق عليه الشارع أنه شرك ولم يصل إلى صرف العبادة لغير الله، كالتعلق بالأسباب الموهومة واليسير من الرياء، وهو يحبط العمل الذي قارنه فقط."
-    }
-  ],
-  books: [
-    {
-      category: "التوحيد",
-      title: "متن القواعد الأربع للإمام محمد بن عبد الوهاب",
-      info: "صفحة السلسلة الصوتية الكاملة في موقع أرشيف الإنترنت",
-      detailsId: "02_20261230"
-    }
-  ]
-};
+function setCategory(cat, el) {
+  currentCategory = cat;
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+  renderAll();
+}
+function playAudio(title, fileName) {
+  document.getElementById('audioTitle').innerText = title;
+  const player = document.getElementById('audioPlayer');
+  player.src = baseDownload + fileName;
+  document.getElementById('audioBar').style.display = 'flex';
+  player.play();
+}
+function openModal(title, content) {
+  document.getElementById('modalTitle').innerText = title;
+  document.getElementById('modalBody').innerText = content;
+  document.getElementById('textModal').style.display = 'flex';
+}
+function renderAll() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.getElementById('lessonsContainer').innerHTML = siteData.lessons
+    .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.title.toLowerCase().includes(q) || i.transcript.toLowerCase().includes(q)))
+    .map(i => `<div class="card"><div><span class="badge">${i.category}</span><h3>${i.title}</h3><p>${i.description}</p></div><div class="actions"><button class="btn-play" onclick="playAudio('${i.title}', '${i.fileName}')">▶ استماع</button><a class="btn-download" href="${baseDownload + i.fileName}" target="_blank">⬇ تحميل</a><button class="btn-text" onclick="openModal('${i.title}', \`${i.transcript}\`)">📄 الفوائد</button></div></div>`).join('');
+  document.getElementById('fatwasContainer').innerHTML = siteData.fatwas
+    .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.question.toLowerCase().includes(q) || i.answer.toLowerCase().includes(q)))
+    .map(i => `<div class="fatwa-item"><strong>${i.question}</strong><div><button onclick="openModal('${i.question}', \`${i.answer}\`)">قراءة الجواب ←</button></div></div>`).join('');
+  document.getElementById('booksContainer').innerHTML = siteData.books
+    .filter(i => (currentCategory === 'all' || i.category === currentCategory) && i.title.toLowerCase().includes(q))
+    .map(i => `<div class="card"><div><span class="badge">${i.category}</span><h3>📖 ${i.title}</h3><p>${i.info}</p></div><div class="actions"><a class="btn-download" href="${baseDetails + i.detailsId}" target="_blank">🔗 فتح في أرشيف</a></div></div>`).join('');
+}
+renderAll();
+</script>
+</body>
+</html>
