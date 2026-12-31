@@ -96,16 +96,15 @@ footer { text-align:center; padding:25px; color:#666; font-size:.9rem; margin-to
 </div>
 
 <script>
-// === قاعدة بيانات الموقع: أضف دروسك وفتاويك وكتبك هنا ===
 const siteData = {
   lessons: [
     {
       category: "العقيدة",
       title: "شرح القواعد الأربع للإمام محمد بن عبد الوهاب النجدي",
       description: "سلسلة دروس علمية في شرح رسالة القواعد الأربع في توحيد العبادة وبيان حقيقة الشرك.",
-      audioUrl: "", // ضع هنا رابط MP3 المباشر للدرس الواحد إذا أردت تشغيله داخل الصفحة
+      audioUrl: "",
       downloadZipUrl: "https://archive.org/compress/02_20261230/formats=VBR%20MP3&file=/02_20261230.zip",
-      transcript: "شرح القواعد الأربع للإمام المجدد محمد بن عبد الوهاب رحمه الله تعالى.\n\n(يمكنك إضافة التفريغ النصي الكامل للدروس هنا ليظهر للزوار وتقرأه محركات البحث)."
+      transcript: "شرح القواعد الأربع للإمام المجدد محمد بن عبد الوهاب رحمه الله تعالى.\n\n(يمكنك إضافة التفريغ النصي الكامل للدروس هنا)."
     }
   ],
   fatwas: [
@@ -119,7 +118,7 @@ const siteData = {
     {
       category: "العقيدة",
       title: "متن القواعد الأربع للإمام محمد بن عبد الوهاب",
-      info: "نسخة مقروءة للطباعة والمراجعة",
+      info: "صفحة المادة في موقع أرشيف الإنترنت",
       downloadUrl: "https://archive.org"
     }
   ]
@@ -133,10 +132,7 @@ function setCategory(cat, el) {
   renderAll();
 }
 function playAudio(title, url) {
-  if (!url) {
-    alert("يرجى تحميل السلسلة الصوتية من زر التحميل، أو إضافة رابط MP3 المباشر للدرس.");
-    return;
-  }
+  if (!url) { return; }
   const bar = document.getElementById('audioBar');
   const player = document.getElementById('audioPlayer');
   document.getElementById('audioTitle').innerText = title;
@@ -153,19 +149,7 @@ function renderAll() {
   const query = document.getElementById('searchInput').value.toLowerCase();
   document.getElementById('lessonsContainer').innerHTML = siteData.lessons
     .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.title.toLowerCase().includes(query) || i.transcript.toLowerCase().includes(query)))
-    .map(i => `
-      <div class="card">
-        <div>
-          <span class="badge">${i.category}</span>
-          <h3>${i.title}</h3>
-          <p>${i.description}</p>
-        </div>
-        <div class="actions">
-          ${i.audioUrl ? `<button class="btn-play" onclick="playAudio('${i.title}', '${i.audioUrl}')">▶ استماع</button>` : ''}
-          ${i.downloadZipUrl ? `<a class="btn-download" href="${i.downloadZipUrl}" target="_blank">⬇ تحميل الصوتيات (MP3)</a>` : ''}
-          <button class="btn-text" onclick="openModal('${i.title}', \`${i.transcript}\`)">📄 التفريغ</button>
-        </div>
-      </div>`).join('');
+    .map(i => `<div class="card"><div><span class="badge">${i.category}</span><h3>${i.title}</h3><p>${i.description}</p></div><div class="actions">${i.audioUrl ? `<button class="btn-play" onclick="playAudio('${i.title}', '${i.audioUrl}')">▶ استماع</button>` : ''}${i.downloadZipUrl ? `<a class="btn-download" href="${i.downloadZipUrl}" target="_blank">⬇ تحميل الصوتيات (MP3)</a>` : ''}<button class="btn-text" onclick="openModal('${i.title}', \`${i.transcript}\`)">📄 التفريغ</button></div></div>`).join('');
 
   document.getElementById('fatwasContainer').innerHTML = siteData.fatwas
     .filter(i => (currentCategory === 'all' || i.category === currentCategory) && (i.question.toLowerCase().includes(query) || i.answer.toLowerCase().includes(query)))
@@ -173,3 +157,9 @@ function renderAll() {
 
   document.getElementById('booksContainer').innerHTML = siteData.books
     .filter(i => (currentCategory === 'all' || i.category === currentCategory) && i.title.toLowerCase().includes(query))
+    .map(i => `<div class="card"><div><span class="badge">${i.category}</span><h3>📖 ${i.title}</h3><p>${i.info}</p></div><div class="actions"><a class="btn-download" href="${i.downloadUrl}" target="_blank">🔗 فتح الصفحة في أرشيف</a></div></div>`).join('');
+}
+renderAll();
+</script>
+</body>
+</html>
