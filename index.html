@@ -3,162 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منارة العلم | الدروس والفتاوى والكتب</title>
+<title>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
-body { background:#f5f7fa; color:#222; line-height:1.7; padding-bottom: 95px; }
+body { background:#f5f7fa; color:#222; line-height:1.7; }
 
 /* Header */
 header { background: linear-gradient(135deg,#1a3a2a,#2d6a4f); color:#fff; padding:45px 20px 35px; text-align:center; }
-header h1 { font-size:2.2rem; margin-bottom:8px; }
-header p { opacity:.88; font-size:1.05rem; }
+header h1 { font-size:2rem; margin-bottom:8px; }
+header p { opacity:.9; font-size:1.05rem; }
 
 /* Search Bar */
-.search-box { max-width:620px; margin:22px auto 0; display:flex; gap:8px; }
-.search-box input { flex:1; padding:13px 20px; border:none; border-radius:30px; font-size:1rem; outline:none; box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+.search-box { max-width:600px; margin:20px auto 0; display:flex; gap:8px; }
+.search-box input { flex:1; padding:12px 20px; border:none; border-radius:30px; font-size:1rem; outline:none; }
 
-/* Nav & Filter */
+/* Nav */
 nav { background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.06); position:sticky; top:0; z-index:100; }
-nav ul { display:flex; justify-content:center; flex-wrap:wrap; list-style:none; padding:12px; gap:10px; }
-nav ul li a { text-decoration:none; color:#333; font-weight:600; padding:6px 16px; border-radius:20px; transition:.3s; cursor:pointer; display:inline-block; font-size:.95rem; }
+nav ul { display:flex; justify-content:center; flex-wrap:wrap; list-style:none; padding:12px; gap:12px; }
+nav ul li a { text-decoration:none; color:#333; font-weight:600; padding:6px 14px; border-radius:20px; transition:.3s; cursor:pointer; }
 nav ul li a:hover, nav ul li a.active { background:#2d6a4f; color:#fff; }
 
 /* Container */
-.container { max-width:1150px; margin:auto; padding:30px 20px; }
-.section-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin:25px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
-.section-title { display:flex; align-items:center; gap:10px; font-size:1.5rem; color:#1a3a2a; }
-.section-title::before { content:''; width:5px; height:26px; background:#d4a373; border-radius:3px; }
-.series-badge { background:#d4a373; color:#1a3a2a; padding:4px 14px; border-radius:20px; font-size:.85rem; font-weight:bold; }
+.container { max-width:1100px; margin:auto; padding:30px 20px; }
+.series-box { background:#fff; border-radius:14px; padding:25px; margin-bottom:35px; box-shadow:0 3px 12px rgba(0,0,0,.05); border-top:4px solid #2d6a4f; }
+.series-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:20px; }
+.series-header h2 { font-size:1.4rem; color:#1a3a2a; }
+.badge { background:#e9f5ef; color:#2d6a4f; padding:4px 14px; border-radius:20px; font-size:.85rem; font-weight:600; }
 
-/* Grid Cards */
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:20px; }
-.card { background:#fff; border-radius:14px; padding:22px; box-shadow:0 3px 12px rgba(0,0,0,.05); border-right:4px solid #2d6a4f; display:flex; flex-direction:column; justify-content:space-between; transition: transform .2s, box-shadow .2s; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
-.card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-.card .badge { background:#e9f5ef; color:#2d6a4f; padding:3px 12px; border-radius:20px; font-size:.8rem; font-weight:600; }
-.card .lesson-num { color:#888; font-size:.82rem; font-weight:600; }
-.card h3 { font-size:1.12rem; margin-bottom:8px; color:#1a3a2a; }
-.card p { color:#555; font-size:.9rem; margin-bottom:16px; }
-.card .actions { display:flex; gap:8px; border-top:1px solid #eee; padding-top:12px; }
-.btn-play, .btn-download { flex:1; text-align:center; padding:8px 10px; border-radius:8px; font-size:.85rem; font-weight:600; cursor:pointer; border:none; transition:.2s; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:5px; }
-.btn-play { background:#2d6a4f; color:#fff; }
-.btn-play:hover { background:#1a3a2a; }
-.btn-download { background:#f0f4f8; color:#1a3a2a; }
-.btn-download:hover { background:#e2e8f0; }
+/* Audio List Item */
+.lesson-row { display:flex; flex-direction:column; gap:10px; padding:15px; border:1px solid #edf2f7; border-radius:10px; margin-bottom:12px; background:#fafbfc; }
+.lesson-info { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+.lesson-info h3 { font-size:1.08rem; color:#1a3a2a; }
+.lesson-desc { font-size:.9rem; color:#666; }
+.lesson-controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.lesson-controls audio { flex:1; min-width:250px; height:38px; }
+.btn-dl { background:#2d6a4f; color:#fff; text-decoration:none; padding:7px 16px; border-radius:20px; font-size:.85rem; font-weight:600; transition:.2s; }
+.btn-dl:hover { background:#1a3a2a; }
 
-/* Fatwa & Books Placeholders */
-.fatwa-item { background:#fff; border-radius:12px; padding:18px 22px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,.04); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-.fatwa-item .q { font-weight:600; color:#1a3a2a; }
-.fatwa-item .cat { background:#f0f4f8; color:#555; padding:3px 10px; border-radius:15px; font-size:.78rem; margin-left:8px; }
-.fatwa-item button { background:none; border:none; color:#2d6a4f; font-weight:600; font-size:.9rem; cursor:pointer; }
-
-.book-card { background:#fff; border-radius:12px; padding:20px; text-align:center; box-shadow:0 3px 10px rgba(0,0,0,.05); }
-.book-card .cover { width:100%; height:140px; background:linear-gradient(135deg,#2d6a4f,#40916c); border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:2.5rem; margin-bottom:12px; }
-.book-card h4 { color:#1a3a2a; margin-bottom:6px; }
-.book-card p { font-size:.85rem; color:#777; margin-bottom:12px; }
-.book-card a { display:inline-block; background:#2d6a4f; color:#fff; padding:7px 20px; border-radius:20px; text-decoration:none; font-size:.85rem; }
-
-/* Fixed Audio Player */
-.audio-bar { position:fixed; bottom:0; left:0; right:0; background:#1a3a2a; color:#fff; padding:12px 24px; display:none; align-items:center; justify-content:space-between; gap:15px; z-index:999; box-shadow:0 -4px 15px rgba(0,0,0,.2); }
-.audio-info { display:flex; flex-direction:column; max-width:320px; }
-.audio-info small { color:#d4a373; font-size:.75rem; }
-.audio-info span { font-size:.92rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.audio-bar audio { flex:1; max-width:650px; height:38px; }
-.close-player { background:none; border:none; color:#ccc; font-size:1.3rem; cursor:pointer; padding:0 5px; }
-.close-player:hover { color:#fff; }
-
-/* Modal */
-.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1000; align-items:center; justify-content:center; padding:20px; }
-.modal-content { background:#fff; max-width:650px; width:100%; border-radius:15px; padding:25px; max-height:80vh; overflow-y:auto; position:relative; }
-.close-btn { position:absolute; top:15px; left:20px; font-size:1.5rem; cursor:pointer; color:#888; }
-.modal-content h3 { color:#1a3a2a; margin-bottom:15px; padding-left:30px; }
-.modal-content p { color:#333; line-height:1.9; white-space:pre-line; }
-
-footer { background:#1a3a2a; color:#aaa; text-align:center; padding:30px 20px; margin-top:50px; }
-footer p { font-size:.9rem; }
-
-@media(max-width:650px){
-  .audio-bar { flex-direction:column; padding:10px 15px; gap:8px; }
-  .audio-info { max-width:100%; text-align:center; }
-  .audio-bar audio { width:100%; }
-}
+footer { background:#1a3a2a; color:#ccc; text-align:center; padding:30px 20px; margin-top:40px; font-size:.9rem; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>📚 منارة العلم</h1>
-  <p>دروس علمية · شروح صوتية · فتاوى · مكتبة مقروءة</p>
+  <h1>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</h1>
+  <p>دروس علمية · شروح صوتية · فتاوى · كتب ومؤلفات</p>
   <div class="search-box">
-    <input type="text" id="searchInput" onkeyup="filterContent()" placeholder="ابحث عن درس، موضوع، فتوى، أو كتاب...">
+    <input type="text" id="searchInput" onkeyup="filterLessons()" placeholder="ابحث عن درس أو موضوع...">
   </div>
 </header>
 
 <nav>
   <ul>
-    <li><a class="active" onclick="filterCategory('all', this)">الكل</a></li>
-    <li><a onclick="filterCategory('التوحيد', this)">التوحيد والعقيدة</a></li>
-    <li><a onclick="filterCategory('الفقه', this)">الفقه</a></li>
-    <li><a onclick="filterCategory('الحديث', this)">الحديث</a></li>
-    <li><a onclick="filterCategory('التفسير', this)">التفسير</a></li>
+    <li><a class="active" onclick="filterCat('all', this)">الرئيسية</a></li>
+    <li><a onclick="filterCat('التوحيد', this)">التوحيد والعقيدة</a></li>
+    <li><a href="#books">الكتب والمؤلفات</a></li>
     <li><a href="#fatwas">الفتاوى</a></li>
-    <li><a href="#books">الكتب</a></li>
   </ul>
 </nav>
 
 <div class="container">
-  <!-- قسم الدروس -->
-  <section id="lessons">
-    <div class="section-header">
-      <h2 class="section-title">شرح عقيدة الطائفة النجدية في توحيد الإلهية</h2>
-      <span class="series-badge">تأليف: الإمام سعد بن حمد بن عتيق · 13 درساً</span>
+
+  <!-- السلسلة الأولى: شرح القواعد الأربع (السابقة) -->
+  <div class="series-box searchable" data-cat="التوحيد">
+    <div class="series-header">
+      <h2>📘 شرح القواعد الأربع (للإمام محمد بن عبد الوهاب)</h2>
+      <span class="badge">التوحيد · 5 دروس</span>
+    </div>
+    <p style="color:#666; margin-bottom:15px;">الدروس الخمسة في شرح القواعد الأربع لفضيلة الشيخ أبي حاتم يوسف العنابي حفظه الله.</p>
+    <!-- يمكنك وضع روابط الصوتيات الخمسة السابقة هنا بنفس التنسيق أدناه -->
+    <div class="lesson-row">
+      <div class="lesson-info">
+        <h3>الدرس الأول من شرح القواعد الأربع</h3>
+      </div>
+      <div class="lesson-controls">
+        <audio controls preload="none" src=""></audio>
+        <a class="btn-dl" href="#" download>⬇ تحميل</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- السلسلة الثانية: شرح عقيدة الطائفة النجدية (الجديدة) -->
+  <div class="series-box searchable" data-cat="التوحيد">
+    <div class="series-header">
+      <h2>📗 شرح عقيدة الطائفة النجدية في توحيد الإلهية (للإمام سعد بن عتيق)</h2>
+      <span class="badge">التوحيد · 13 درساً</span>
     </div>
 
-    <div class="grid" id="lessonsGrid">
-      <!-- الدرس 1 -->
-      <div class="card searchable" data-cat="التوحيد">
-        <div>
-          <div class="card-top"><span class="badge">التوحيد</span><span class="lesson-num">الدرس 01</span></div>
-          <h3>الدرس الأول: مقدمة في التوحيد وتعريف العقيدة</h3>
-          <p>بيان أن التوحيد أول واجب، التعريف بالمؤلف ورسالته، وأهمية التلقي عن أهل العلم.</p>
-        </div>
-        <div class="actions">
-          <button class="btn-play" onclick="playAudio('الدرس 01: مقدمة في التوحيد وتعريف العقيدة', 'https://archive.org/download/11_20261231/01%20%281%29.mp3')">▶ استماع</button>
-          <a class="btn-download" href="https://archive.org/download/11_20261231/01%20%281%29.mp3" download target="_blank">⬇ تحميل MP3</a>
-        </div>
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 01: مقدمة في التوحيد وتعريف العقيدة</h3></div>
+      <p class="lesson-desc">بيان أن التوحيد أول واجب، التعريف بالمؤلف ورسالته، وأهمية التلقي عن أهل العلم.</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
       </div>
+    </div>
 
-      <!-- الدرس 2 -->
-      <div class="card searchable" data-cat="التوحيد">
-        <div>
-          <div class="card-top"><span class="badge">التوحيد</span><span class="lesson-num">الدرس 02</span></div>
-          <h3>الدرس الثاني: دعاء غير الله وحقيقته في الشريعة</h3>
-          <p>الفرق بين الدعاء والسؤال، وحكم الاستغاثة بالأموات والغائبين عند القبور.</p>
-        </div>
-        <div class="actions">
-          <button class="btn-play" onclick="playAudio('الدرس 02: دعاء غير الله وحقيقته في الشريعة', 'https://archive.org/download/11_20261231/02%20%281%29.mp3')">▶ استماع</button>
-          <a class="btn-download" href="https://archive.org/download/11_20261231/02%20%281%29.mp3" download target="_blank">⬇ تحميل MP3</a>
-        </div>
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 02: دعاء غير الله وحقيقته في الشريعة</h3></div>
+      <p class="lesson-desc">الفرق بين الدعاء والسؤال، وحكم الاستغاثة بالأموات والغائبين عند القبور.</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
       </div>
+    </div>
 
-      <!-- الدرس 3 -->
-      <div class="card searchable" data-cat="التوحيد">
-        <div>
-          <div class="card-top"><span class="badge">التوحيد</span><span class="lesson-num">الدرس 03</span></div>
-          <h3>الدرس الثالث: دلالة الحصر في «إياك نعبد» وإخلاص الدين</h3>
-          <p>تحقيق معنى لا إله إلا الله، وعموم النهي عن الشرك في قوله تعالى: «ولا تشركوا به شيئاً».</p>
-        </div>
-        <div class="actions">
-          <button class="btn-play" onclick="playAudio('الدرس 03: دلالة الحصر في إياك نعبد وإخلاص الدين', 'https://archive.org/download/11_20261231/03%20%281%29.mp3')">▶ استماع</button>
-          <a class="btn-download" href="https://archive.org/download/11_20261231/03%20%281%29.mp3" download target="_blank">⬇ تحميل MP3</a>
-        </div>
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 03: دلالة الحصر في «إياك نعبد» وإخلاص الدين</h3></div>
+      <p class="lesson-desc">تحقيق معنى لا إله إلا الله، وعموم النهي عن الشرك في قوله تعالى: «ولا تشركوا به شيئاً».</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
       </div>
+    </div>
 
-      <!-- الدرس 4 -->
-      <div class="card searchable" data-cat="التوحيد">
-        <div>
-          <div class="card-top"><span class="badge">التوحيد</span><span class="lesson-num">الدرس 04</span></div>
-          <h3>الدرس الرابع: حقيقة الشرك وشبهات المشركين</h3>
-          <p>تعريف الشرك لغة وشرعاً، وبيان أن العبادة لا تصح لملك مقرب ولا نبي مرسل.</p>
-        </div>
-        <div class="actions">
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 04: حقيقة الشرك وشبهات المشركين</h3></div>
+      <p class="lesson-desc">تعريف الشرك لغة وشرعاً، وبيان أن العبادة لا تصح لملك مقرب ولا نبي مرسل.</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
+      </div>
+    </div>
+
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 05: العلاقة بين العبادة والتوحيد وأقسام الدعاء</h3></div>
+      <p class="lesson-desc">تعريف العبادة وتقسيمها، والفرق بين دعاء العبادة ودعاء المسألة وتلازمهما.</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
+      </div>
+    </div>
+
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 06: الدعاء هو العبادة وأقسام الظلم</h3></div>
+      <p class="lesson-desc">تخريج حديث «الدعاء هو العبادة»، وتفسير الظلم بالشرك، والفرق بين الشرك الأكبر والأصغر.</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
+      </div>
+    </div>
+
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 07: ملة إبراهيم وركنا الولاء والبراء</h3></div>
+      <p class="lesson-desc">تفسير آية سورة الممتحنة، وتقديم البراءة من المشركين على البراءة من شركهم.</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
+      </div>
+    </div>
+
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 08: قطبا العبادة وأقسام الناس في الإخلاص والمتابعة</h3></div>
+      <p class="lesson-desc">شرح أبيات ابن القيم حول ركني العبادة (الحب والذل)، وتقسيم الناس في التوحيد والاتباع.</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
+      </div>
+    </div>
+
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 09: خطورة الغلو في الصالحين وواقع عباد القبور</h3></div>
+      <p class="lesson-desc">النهي عن الغلو، وسد الذرائع الموصلة إلى الشرك، ومقارنة شرك المتأخرين بالأولين.</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
+      </div>
+    </div>
+
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 10: الآية الجامعة لقطع جذور الشرك</h3></div>
+      <p class="lesson-desc">تفسير قوله تعالى: «قل ادعوا الذين زعمتم من دون الله...» ونفي الملك والشراكة والشفاعة.</p>
+      <div class="lesson-controls">
+        <audio controls preload="none" src="https://archive.org"></audio>
+        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
+      </div>
+    </div>
+
+    <div class="lesson-row searchable" data-cat="التوحيد">
+      <div class="lesson-info"><h3>الدرس 11: مسألة شد الرحال لزيارة القبور</h3></div>
