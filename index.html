@@ -17,14 +17,28 @@ header p { opacity:.9; font-size:1.05rem; }
 
 nav { background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.06); position:sticky; top:0; z-index:100; }
 nav ul { display:flex; justify-content:center; flex-wrap:wrap; list-style:none; padding:12px; gap:12px; }
-nav ul li a { text-decoration:none; color:#333; font-weight:600; padding:6px 14px; border-radius:20px; transition:.3s; cursor:pointer; }
+nav ul li a { text-decoration:none; color:#333; font-weight:600; padding:6px 16px; border-radius:20px; transition:.3s; cursor:pointer; display:inline-block; }
 nav ul li a:hover, nav ul li a.active { background:#2d6a4f; color:#fff; }
 
 .container { max-width:1100px; margin:auto; padding:30px 20px; }
-.series-box { background:#fff; border-radius:14px; padding:25px; margin-bottom:35px; box-shadow:0 3px 12px rgba(0,0,0,.05); border-top:4px solid #2d6a4f; }
-.series-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:20px; }
-.series-header h2 { font-size:1.4rem; color:#1a3a2a; }
-.badge { background:#e9f5ef; color:#2d6a4f; padding:4px 14px; border-radius:20px; font-size:.85rem; font-weight:600; }
+
+/* شبكة بطاقات السلاسل */
+.series-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.series-card { background:#fff; border-radius:14px; padding:25px; box-shadow:0 3px 12px rgba(0,0,0,.06); border-right:5px solid #2d6a4f; cursor:pointer; transition:transform .25s, box-shadow .25s; display:flex; flex-direction:column; justify-content:space-between; }
+.series-card:hover { transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,.1); }
+.series-card .card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.series-card .icon { font-size:2.2rem; }
+.series-card .badge { background:#e9f5ef; color:#2d6a4f; padding:4px 14px; border-radius:20px; font-size:.82rem; font-weight:600; }
+.series-card h2 { font-size:1.25rem; color:#1a3a2a; margin-bottom:8px; }
+.series-card .author { color:#666; font-size:.9rem; margin-bottom:18px; }
+.series-card .card-footer { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #eee; padding-top:12px; color:#2d6a4f; font-weight:600; font-size:.92rem; }
+
+/* صفحة عرض دروس السلسلة الواحدة */
+.single-series-view { display:none; background:#fff; border-radius:14px; padding:25px; box-shadow:0 3px 12px rgba(0,0,0,.05); border-top:4px solid #2d6a4f; }
+.view-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; border-bottom:1px solid #eee; padding-bottom:18px; margin-bottom:20px; }
+.view-header h2 { font-size:1.4rem; color:#1a3a2a; }
+.btn-back { background:#f0f4f8; color:#1a3a2a; border:none; padding:8px 18px; border-radius:20px; font-size:.9rem; font-weight:600; cursor:pointer; transition:.2s; }
+.btn-back:hover { background:#d4a373; color:#1a3a2a; }
 
 .lesson-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 18px; border:1px solid #edf2f7; border-radius:10px; margin-bottom:10px; background:#fafbfc; }
 .lesson-row h3 { font-size:1.05rem; color:#1a3a2a; min-width:200px; }
@@ -33,7 +47,7 @@ nav ul li a:hover, nav ul li a.active { background:#2d6a4f; color:#fff; }
 .btn-dl { background:#2d6a4f; color:#fff; text-decoration:none; padding:7px 16px; border-radius:20px; font-size:.85rem; font-weight:600; transition:.2s; white-space:nowrap; }
 .btn-dl:hover { background:#1a3a2a; }
 
-footer { background:#1a3a2a; color:#ccc; text-align:center; padding:30px 20px; margin-top:40px; font-size:.9rem; }
+footer { background:#1a3a2a; color:#ccc; text-align:center; padding:30px 20px; margin-top:50px; font-size:.9rem; }
 </style>
 </head>
 <body>
@@ -42,7 +56,7 @@ footer { background:#1a3a2a; color:#ccc; text-align:center; padding:30px 20px; m
   <h1>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</h1>
   <p>دروس علمية · شروح صوتية · فتاوى · كتب ومؤلفات</p>
   <div class="search-box">
-    <input type="text" id="searchInput" onkeyup="filterLessons()" placeholder="ابحث عن درس أو سلسلة...">
+    <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="ابحث عن سلسلة أو درس...">
   </div>
 </header>
 
@@ -56,7 +70,22 @@ footer { background:#1a3a2a; color:#ccc; text-align:center; padding:30px 20px; m
   </ul>
 </nav>
 
-<div class="container" id="mainContainer"></div>
+<div class="container">
+  <!-- 1. شبكة البطاقات (الأيقونات) -->
+  <div class="series-grid" id="seriesGrid"></div>
+
+  <!-- 2. عرض دروس السلسلة المختارة فقط -->
+  <div class="single-series-view" id="singleSeriesView">
+    <div class="view-header">
+      <div>
+        <h2 id="activeSeriesTitle">عنوان السلسلة</h2>
+        <small id="activeSeriesMeta" style="color:#666;"></small>
+      </div>
+      <button class="btn-back" onclick="showAllSeries()">→ العودة إلى قائمة السلاسل</button>
+    </div>
+    <div id="activeLessonsList"></div>
+  </div>
+</div>
 
 <footer>
   <p>© 2027 الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري · جميع الحقوق محفوظة</p>
@@ -68,7 +97,10 @@ const base = "https://" + domain + "/download/";
 
 const siteData = [
   {
-    title: "📘 شرح القواعد الأربع (للإمام محمد بن عبد الوهاب)",
+    id: "qawaid",
+    icon: "📘",
+    title: "شرح القواعد الأربع",
+    author: "تأليف: الإمام محمد بن عبد الوهاب رحمه الله",
     category: "التوحيد",
     folder: "02_20261230",
     lessons: [
@@ -80,7 +112,10 @@ const siteData = [
     ]
   },
   {
-    title: "📗 شرح عقيدة الطائفة النجدية في توحيد الإلهية (للإمام سعد بن عتيق)",
+    id: "aqeedah-najdiyah",
+    icon: "📗",
+    title: "شرح عقيدة الطائفة النجدية في توحيد الإلهية",
+    author: "تأليف: الإمام سعد بن حمد بن عتيق رحمه الله",
     category: "التوحيد",
     folder: "11_20261231",
     lessons: [
@@ -101,13 +136,44 @@ const siteData = [
   }
 ];
 
-const container = document.getElementById("mainContainer");
+const grid = document.getElementById("seriesGrid");
+const singleView = document.getElementById("singleSeriesView");
 
-siteData.forEach(series => {
-  let lessonsHTML = "";
+// بناء بطاقات السلاسل
+function renderCards(filter = "all") {
+  grid.innerHTML = "";
+  siteData.forEach((series, index) => {
+    if (filter !== "all" && series.category !== filter) return;
+    grid.innerHTML += `
+      <div class="series-card" onclick="openSeries(${index})">
+        <div>
+          <div class="card-top">
+            <span class="icon">${series.icon}</span>
+            <span class="badge">${series.category}</span>
+          </div>
+          <h2>${series.title}</h2>
+          <p class="author">${series.author}</p>
+        </div>
+        <div class="card-footer">
+          <span>🎧 ${series.lessons.length} دروس صوتية</span>
+          <span>عرض الدروس ←</span>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// فتح سلسلة محددة وعرض دروسها فقط
+function openSeries(index) {
+  const series = siteData[index];
+  document.getElementById("activeSeriesTitle").innerText = series.icon + " " + series.title;
+  document.getElementById("activeSeriesMeta").innerText = series.author + " · التصنيف: " + series.category + " (" + series.lessons.length + " دروس)";
+  
+  const list = document.getElementById("activeLessonsList");
+  list.innerHTML = "";
   series.lessons.forEach(lesson => {
     const fullUrl = base + series.folder + "/" + lesson.file;
-    lessonsHTML += `
+    list.innerHTML += `
       <div class="lesson-row">
         <h3>${lesson.title}</h3>
         <div class="lesson-controls">
@@ -118,31 +184,43 @@ siteData.forEach(series => {
     `;
   });
 
-  container.innerHTML += `
-    <div class="series-box searchable" data-cat="${series.category}">
-      <div class="series-header">
-        <h2>${series.title}</h2>
-        <span class="badge">${series.category} · ${series.lessons.length} دروس</span>
-      </div>
-      ${lessonsHTML}
-    </div>
-  `;
-});
-
-function filterLessons() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  document.querySelectorAll('.lesson-row').forEach(row => {
-    row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
-  });
+  grid.style.display = "none";
+  singleView.style.display = "block";
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// العودة لقائمة السلاسل
+function showAllSeries() {
+  // إيقاف أي صوت يعمل عند العودة
+  document.querySelectorAll("audio").forEach(a => a.pause());
+  singleView.style.display = "none";
+  grid.style.display = "grid";
+}
+
+// التصفية من القائمة العلوية
 function filterCat(cat, btn) {
   document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
   btn.classList.add('active');
-  document.querySelectorAll('.series-box').forEach(box => {
-    box.style.display = (cat === 'all' || box.getAttribute('data-cat') === cat) ? '' : 'none';
-  });
+  showAllSeries();
+  renderCards(cat);
 }
+
+// البحث
+function handleSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if (singleView.style.display === "block") {
+    document.querySelectorAll('.lesson-row').forEach(row => {
+      row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  } else {
+    document.querySelectorAll('.series-card').forEach(card => {
+      card.style.display = card.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+}
+
+// التشغيل الأولي
+renderCards();
 </script>
 
 </body>
