@@ -133,6 +133,24 @@ const siteData = [
       { title: "الدرس الثاني عشر", file: "15.mp3" },
       { title: "الدرس الثالث عشر", file: "16.mp3" }
     ]
+  },
+  {
+    id: "itiqad-bukhari",
+    icon: "📙",
+    title: "شرح اعتقاد الإمام البخاري",
+    author: "تأليف: الإمام أبي عبد الله محمد بن إسماعيل البخاري رحمه الله",
+    category: "التوحيد",
+    folder: "20261229_20261229_1750",
+    lessons: [
+      { title: "الدرس الأول", file: "شرح عقيدة البخاري [1]    .mp3" },
+      { title: "الدرس الثاني", file: "شرح عقيدة البخاري[ ٢].mp3" },
+      { title: "الدرس الثالث", file: "شرح عقيدة البخاري [٣].mp3" },
+      { title: "الدرس الرابع", file: "شرح عقيدة البخاري ٤.mp3" },
+      { title: "الدرس الخامس", file: "شرح عقيدة البخاري ٥.mp3" },
+      { title: "الدرس السادس", file: "شرح عقيدة البخاري ٦.mp3" },
+      { title: "الدرس السابع", file: "شرح عقيدة الخاري ٧.mp3" },
+      { title: "الدرس الثامن والأخير", file: "شرح عقيدة البخاري ٨ و الأخير .mp3" }
+    ]
   }
 ];
 
@@ -172,7 +190,8 @@ function openSeries(index) {
   const list = document.getElementById("activeLessonsList");
   list.innerHTML = "";
   series.lessons.forEach(lesson => {
-    const fullUrl = base + series.folder + "/" + lesson.file;
+    const encodedFile = lesson.file.includes("%") ? lesson.file : encodeURI(lesson.file);
+    const fullUrl = base + series.folder + "/" + encodedFile;
     list.innerHTML += `
       <div class="lesson-row">
         <h3>${lesson.title}</h3>
@@ -191,7 +210,6 @@ function openSeries(index) {
 
 // العودة لقائمة السلاسل
 function showAllSeries() {
-  // إيقاف أي صوت يعمل عند العودة
   document.querySelectorAll("audio").forEach(a => a.pause());
   singleView.style.display = "none";
   grid.style.display = "grid";
@@ -210,18 +228,13 @@ function handleSearch() {
   const q = document.getElementById('searchInput').value.toLowerCase();
   if (singleView.style.display === "block") {
     document.querySelectorAll('.lesson-row').forEach(row => {
-      row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
-    });
-  } else {
-    document.querySelectorAll('.series-card').forEach(card => {
-      card.style.display = card.innerText.toLowerCase().includes(q) ? '' : 'none';
-    });
-  }
+row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+});
+} else {
+document.querySelectorAll('.series-card').forEach(card => {
+card.style.display = card.innerText.toLowerCase().includes(q) ? '' : 'none';
+});
 }
-
+}
 // التشغيل الأولي
 renderCards();
-</script>
-
-</body>
-</html>
