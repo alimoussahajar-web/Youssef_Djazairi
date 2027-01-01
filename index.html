@@ -31,13 +31,11 @@ nav ul li a:hover, nav ul li a.active { background:#2d6a4f; color:#fff; }
 .badge { background:#e9f5ef; color:#2d6a4f; padding:4px 14px; border-radius:20px; font-size:.85rem; font-weight:600; }
 
 /* Audio List Item */
-.lesson-row { display:flex; flex-direction:column; gap:10px; padding:15px; border:1px solid #edf2f7; border-radius:10px; margin-bottom:12px; background:#fafbfc; }
-.lesson-info { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-.lesson-info h3 { font-size:1.08rem; color:#1a3a2a; }
-.lesson-desc { font-size:.9rem; color:#666; }
-.lesson-controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-.lesson-controls audio { flex:1; min-width:250px; height:38px; }
-.btn-dl { background:#2d6a4f; color:#fff; text-decoration:none; padding:7px 16px; border-radius:20px; font-size:.85rem; font-weight:600; transition:.2s; }
+.lesson-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 18px; border:1px solid #edf2f7; border-radius:10px; margin-bottom:10px; background:#fafbfc; }
+.lesson-row h3 { font-size:1.05rem; color:#1a3a2a; min-width:220px; }
+.lesson-controls { display:flex; align-items:center; gap:12px; flex:1; justify-content:flex-end; flex-wrap:wrap; }
+.lesson-controls audio { flex:1; max-width:450px; min-width:240px; height:38px; }
+.btn-dl { background:#2d6a4f; color:#fff; text-decoration:none; padding:7px 16px; border-radius:20px; font-size:.85rem; font-weight:600; transition:.2s; white-space:nowrap; }
 .btn-dl:hover { background:#1a3a2a; }
 
 footer { background:#1a3a2a; color:#ccc; text-align:center; padding:30px 20px; margin-top:40px; font-size:.9rem; }
@@ -49,7 +47,7 @@ footer { background:#1a3a2a; color:#ccc; text-align:center; padding:30px 20px; m
   <h1>الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري</h1>
   <p>دروس علمية · شروح صوتية · فتاوى · كتب ومؤلفات</p>
   <div class="search-box">
-    <input type="text" id="searchInput" onkeyup="filterLessons()" placeholder="ابحث عن درس أو موضوع...">
+    <input type="text" id="searchInput" onkeyup="filterLessons()" placeholder="ابحث عن درس أو سلسلة...">
   </div>
 </header>
 
@@ -64,121 +62,85 @@ footer { background:#1a3a2a; color:#ccc; text-align:center; padding:30px 20px; m
 
 <div class="container">
 
-  <!-- السلسلة الأولى: شرح القواعد الأربع (السابقة) -->
+  <!-- السلسلة الأولى: شرح القواعد الأربع -->
   <div class="series-box searchable" data-cat="التوحيد">
     <div class="series-header">
       <h2>📘 شرح القواعد الأربع (للإمام محمد بن عبد الوهاب)</h2>
       <span class="badge">التوحيد · 5 دروس</span>
     </div>
-    <p style="color:#666; margin-bottom:15px;">الدروس الخمسة في شرح القواعد الأربع لفضيلة الشيخ أبي حاتم يوسف العنابي حفظه الله.</p>
-    <!-- يمكنك وضع روابط الصوتيات الخمسة السابقة هنا بنفس التنسيق أدناه -->
-    <div class="lesson-row">
-      <div class="lesson-info">
+    <div id="qawaidList">
+      <div class="lesson-row">
         <h3>الدرس الأول من شرح القواعد الأربع</h3>
-      </div>
-      <div class="lesson-controls">
-        <audio controls preload="none" src=""></audio>
-        <a class="btn-dl" href="#" download>⬇ تحميل</a>
+        <div class="lesson-controls">
+          <audio controls preload="none" src=""></audio>
+          <a class="btn-dl" href="#" target="_blank">⬇ تحميل</a>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- السلسلة الثانية: شرح عقيدة الطائفة النجدية (الجديدة) -->
+  <!-- السلسلة الثانية: شرح عقيدة الطائفة النجدية -->
   <div class="series-box searchable" data-cat="التوحيد">
     <div class="series-header">
       <h2>📗 شرح عقيدة الطائفة النجدية في توحيد الإلهية (للإمام سعد بن عتيق)</h2>
       <span class="badge">التوحيد · 13 درساً</span>
     </div>
+    <div id="aqeedahList"></div>
+  </div>
 
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 01: مقدمة في التوحيد وتعريف العقيدة</h3></div>
-      <p class="lesson-desc">بيان أن التوحيد أول واجب، التعريف بالمؤلف ورسالته، وأهمية التلقي عن أهل العلم.</p>
+</div>
+
+<footer>
+  <p>© 2027 الموقع الرسمي لفضيلة الشيخ أبي حاتم يوسف العنابي الجزائري · جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+const base = "https://archive.org";
+const lessons = [
+  { title: "الدرس الأول", file: "01%20%281%29.mp3" },
+  { title: "الدرس الثاني", file: "02%20%281%29.mp3" },
+  { title: "الدرس الثالث", file: "03%20%281%29.mp3" },
+  { title: "الدرس الرابع", file: "04%20%281%29.mp3" },
+  { title: "الدرس الخامس", file: "05.mp3" },
+  { title: "الدرس السادس", file: "06.mp3" },
+  { title: "الدرس السابع", file: "08.mp3" },
+  { title: "الدرس الثامن", file: "09.mp3" },
+  { title: "الدرس التاسع", file: "11.mp3" },
+  { title: "الدرس العاشر", file: "13.mp3" },
+  { title: "الدرس الحادي عشر", file: "14.mp3" },
+  { title: "الدرس الثاني عشر", file: "15.mp3" },
+  { title: "الدرس الثالث عشر", file: "16.mp3" }
+];
+
+const container = document.getElementById("aqeedahList");
+lessons.forEach(item => {
+  const fullUrl = base + item.file;
+  container.innerHTML += `
+    <div class="lesson-row">
+      <h3>${item.title}</h3>
       <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
+        <audio controls preload="none" src="${fullUrl}"></audio>
+        <a class="btn-dl" href="${fullUrl}" target="_blank" download>⬇ تحميل</a>
       </div>
     </div>
+  `;
+});
 
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 02: دعاء غير الله وحقيقته في الشريعة</h3></div>
-      <p class="lesson-desc">الفرق بين الدعاء والسؤال، وحكم الاستغاثة بالأموات والغائبين عند القبور.</p>
-      <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
-      </div>
-    </div>
+function filterLessons() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.lesson-row').forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
 
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 03: دلالة الحصر في «إياك نعبد» وإخلاص الدين</h3></div>
-      <p class="lesson-desc">تحقيق معنى لا إله إلا الله، وعموم النهي عن الشرك في قوله تعالى: «ولا تشركوا به شيئاً».</p>
-      <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
-      </div>
-    </div>
+function filterCat(cat, btn) {
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.series-box').forEach(box => {
+    box.style.display = (cat === 'all' || box.getAttribute('data-cat') === cat) ? '' : 'none';
+  });
+}
+</script>
 
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 04: حقيقة الشرك وشبهات المشركين</h3></div>
-      <p class="lesson-desc">تعريف الشرك لغة وشرعاً، وبيان أن العبادة لا تصح لملك مقرب ولا نبي مرسل.</p>
-      <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
-      </div>
-    </div>
-
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 05: العلاقة بين العبادة والتوحيد وأقسام الدعاء</h3></div>
-      <p class="lesson-desc">تعريف العبادة وتقسيمها، والفرق بين دعاء العبادة ودعاء المسألة وتلازمهما.</p>
-      <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
-      </div>
-    </div>
-
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 06: الدعاء هو العبادة وأقسام الظلم</h3></div>
-      <p class="lesson-desc">تخريج حديث «الدعاء هو العبادة»، وتفسير الظلم بالشرك، والفرق بين الشرك الأكبر والأصغر.</p>
-      <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
-      </div>
-    </div>
-
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 07: ملة إبراهيم وركنا الولاء والبراء</h3></div>
-      <p class="lesson-desc">تفسير آية سورة الممتحنة، وتقديم البراءة من المشركين على البراءة من شركهم.</p>
-      <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
-      </div>
-    </div>
-
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 08: قطبا العبادة وأقسام الناس في الإخلاص والمتابعة</h3></div>
-      <p class="lesson-desc">شرح أبيات ابن القيم حول ركني العبادة (الحب والذل)، وتقسيم الناس في التوحيد والاتباع.</p>
-      <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
-      </div>
-    </div>
-
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 09: خطورة الغلو في الصالحين وواقع عباد القبور</h3></div>
-      <p class="lesson-desc">النهي عن الغلو، وسد الذرائع الموصلة إلى الشرك، ومقارنة شرك المتأخرين بالأولين.</p>
-      <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
-      </div>
-    </div>
-
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 10: الآية الجامعة لقطع جذور الشرك</h3></div>
-      <p class="lesson-desc">تفسير قوله تعالى: «قل ادعوا الذين زعمتم من دون الله...» ونفي الملك والشراكة والشفاعة.</p>
-      <div class="lesson-controls">
-        <audio controls preload="none" src="https://archive.org"></audio>
-        <a class="btn-dl" href="https://archive.org" download>⬇ تحميل</a>
-      </div>
-    </div>
-
-    <div class="lesson-row searchable" data-cat="التوحيد">
-      <div class="lesson-info"><h3>الدرس 11: مسألة شد الرحال لزيارة القبور</h3></div>
+</body>
+</html>
